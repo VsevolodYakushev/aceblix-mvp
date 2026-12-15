@@ -35,11 +35,11 @@ const C = (id, dom, name, d, pre, idea, trap, gen) => concepts.push({ id, dom, n
 /* ---------- Foundations ---------- */
 C("f1", "F", "Order of operations", 1, [], "Work in this order: parentheses, powers, multiplication and division, then addition and subtraction.", "Adding before multiplying because the addition comes first on the page.", (r) => {
   const A = r.i(2, 12), B = r.i(2, 6), d = r.i(1, 5), c = d + r.i(2, 4), k = c - d;
-  return { q: `What is the value of ${A} + ${B} × (${c} − ${d})^2?`, a: num(A + B * k * k), w: [(A + B) * k * k, A + (B * k) ** 2, A + B * (c * c - d * d)].map(num), why: `(${c} − ${d})^2 = ${k * k}. Then ${B} × ${k * k} = ${B * k * k}, and ${A} + ${B * k * k} = ${num(A + B * k * k)}.`, v: Function(`return ${A}+${B}*(${c}-${d})**2`)() === A + B * k * k };
+  return { q: `What is the value of ${A} + ${B} × (${c} − ${d})^2?`, a: num(A + B * k * k), w: [(A + B) * k * k, A + (B * k) ** 2, A + B * (c * c - d * d)].map(num), why: `(${c} − ${d})^2 = ${k * k}. Then ${B} × ${k * k} = ${B * k * k}, and ${A} + ${B * k * k} = ${num(A + B * k * k)}.`, v: A + B * (c - d) ** 2 === A + B * k * k };
 });
 C("f2", "F", "Operations with negative numbers", 1, [], "Subtracting a negative is the same as adding. A product of two negatives is positive.", "Dropping one of the two minus signs.", (r) => {
   const A = r.i(3, 15), B = r.i(2, 7), c = r.i(2, 7), a = -A + B * c;
-  return { q: `What is the value of −${A} − (−${B}) × ${c}?`, a: num(a), w: [-A - B * c, (-A + B) * c, A + B * c, -a].map(num), why: `(−${B}) × ${c} = −${B * c}. Subtracting −${B * c} means adding ${B * c}: −${A} + ${B * c} = ${num(a)}.`, v: Function(`return -${A}-(-${B})*${c}`)() === a };
+  return { q: `What is the value of −${A} − (−${B}) × ${c}?`, a: num(a), w: [-A - B * c, (-A + B) * c, A + B * c, -a].map(num), why: `(−${B}) × ${c} = −${B * c}. Subtracting −${B * c} means adding ${B * c}: −${A} + ${B * c} = ${num(a)}.`, v: -A - -B * c === a };
 });
 C("f3", "F", "Adding and subtracting fractions", 1, [], "Rewrite both fractions with a common denominator, then add the numerators only.", "Adding the denominators too.", (r) => {
   const [b, d] = r.p([[3, 4], [2, 5], [4, 6], [3, 8], [5, 6], [4, 5], [3, 7]]), a = r.i(1, b - 1), c = r.i(1, d - 1), n = a * d + c * b;

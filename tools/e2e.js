@@ -32,7 +32,7 @@ const inDays = (d) => new Date(Date.now() + d * 86400000).toISOString().slice(0,
 
 (async () => {
   await up();
-  for (const p of ["/", "/lp/a", "/lp/b", "/lp/c", "/links", "/scan", "/admin", "/app.js", "/app.css", "/admin.js", "/favicon.svg", "/nope"]) { const r = await fetch(U + p); ok(r.status === 200 && r.headers.get("content-security-policy"), p); ok(/noindex/.test(r.headers.get("x-robots-tag") || ""), "noindex " + p); }
+  for (const p of ["/", "/lp/a", "/lp/b", "/lp/c", "/links", "/research", "/insights", "/topics", "/team.js", "/scan", "/admin", "/app.js", "/app.css", "/admin.js", "/favicon.svg", "/nope"]) { const r = await fetch(U + p); ok(r.status === 200 && r.headers.get("content-security-policy"), p); ok(/noindex/.test(r.headers.get("x-robots-tag") || ""), "noindex " + p); }
   ok(!(await (await fetch(U + "/..%2fserver.js")).text()).includes("createServer"), "no files outside public"); ok(!(await (await fetch(U + "/data/db.json")).text()).includes("salt"), "database is not served");
 
   /* validation */
@@ -88,11 +88,18 @@ const inDays = (d) => new Date(Date.now() + d * 86400000).toISOString().slice(0,
   for (const e of await call(null, "GET", "/example")) { ok(e.q && e.steps.length === 4 && e.steps.filter((s) => !s.ok).length === 3, "example " + e.label); e.steps.slice(1).forEach((s, i) => ok(K.byId[e.steps[i].c].pre.includes(s.c), "example follows the links: " + s.name)); }
   /* direct links */
   const before = JSON.stringify(await call(null, "GET", "/admin")); await call(null, "POST", "/demo", { stage: "nope" }, 404); await call(null, "POST", "/demo", { stage: "constructor" }, 404);
-  for (const [stage, p] of Object.entries({ signup: "/scan", onboarding: "/scan", scan: "/scan", result: "/result", lesson: 1, check: 1, study: "/me", map: "/me", plan: "/plan", prices: "/plans", checkout: "/plans", share: "/me", parent: 1, review: "/mistakes", paid: "/me", tests: "/test", "test-result": 1, account: "/me" })) {
+  for (const [stage, p] of Object.entries({ signup: "/scan", onboarding: "/scan", scan: "/scan", result: "/result", lesson: 1, check: 1, study: "/me", map: "/me", plan: "/plan", prices: "/plans", checkout: "/plans", share: "/me", parent: 1, review: "/mistakes", paid: "/me", tests: "/test", "test-result": 1, account: "/me", dashboard: "/dash", "parent-dashboard": 1 })) {
     const d = await call(null, "POST", "/demo", { stage }); if (p !== 1) await call(d.token, "GET", p); else if (stage === "check") await call(d.token, "POST", d.url + "/start"); else await call(d.token, "GET", stage === "test-result" ? d.url.replace("/tests/", "/test/") + "/result" : d.url);
     if (stage === "result") ok((await call(d.token, "GET", "/result")).isGap, "sample student has a gap"); if (stage === "review") ok((await call(d.token, "GET", "/mistakes")).due.length > 0, "sample review is not empty");
+    if (stage === "dashboard") {
+      const D = await call(d.token, "GET", "/dash"); ok(D.activity.length === 14 && D.active >= 8 && D.tests.length === 2 && D.closed.length >= 8 && D.domains.length === 5, "sample dashboard has history"); ok(D.domains.flatMap((x) => x.units.flatMap((u) => u.cells)).length === 66, "all topics are in units"); ok(D.plan.weeks.flat().length === D.days, "plan covers every day to the test");
+      for (const c of D.domains.flatMap((x) => x.units.flatMap((u) => u.cells))) { const t = await call(d.token, "GET", "/topic/" + c.id); ok(t.skills.length === 3 && t.chain[0].id === c.id && t.right <= t.of, "topic " + c.id); } await call(d.token, "GET", "/topic/constructor", null, 404);
+    }
+    if (stage === "parent-dashboard") { const D = (await call(null, "GET", d.url)).dash; ok(D.studied >= 8 && D.tips.length > 0 && D.week.length === 7, "parent dashboard"); ok(!/"(chain|right_of|log|picked|ok)"/.test(JSON.stringify(D)), "parent does not see single answers"); }
+    if (stage === "dashboard") { const g = await call(d.token, "GET", "/topic/g4"); ok(g.s === "gap" && g.chain.length > 1 && g.chain[1].id === "p1", "sample shows where the gap starts"); }
   }
-  ok(JSON.stringify(await call(null, "GET", "/admin")) === before, "sample students are not in analytics"); ok((await fetch(U + "/links")).status === 200, "links page");
+  ok(JSON.stringify(await call(null, "GET", "/admin")) === before, "sample students are not in analytics"); ok((await fetch(U + "/links")).status === 200, "links page"); const TP = await call(null, "GET", "/topics"); ok(TP.flatMap((x) => x.units.flatMap((u) => u.topics)).length === 66, "topics page");
+  for (const pg of ["links", "research", "insights", "topics"]) { const h = await (await fetch(U + "/" + pg)).text(); for (const m of h.matchAll(/href="(\/demo\/[a-z-]+)/g)) await call(null, "POST", "/demo", { stage: m[1].slice(6) }); }
   const raw = fs.readFileSync(f, "utf8") + fs.readFileSync(path.join(DIR, "events.ndjson"), "utf8"); ok(!/@example\.com/i.test(raw), "emails are not stored in plain text");
   await down(); ok(!stderr, "server errors: " + stderr); fs.rmSync(DIR, { recursive: true, force: true }); console.log(`ALL PASSED: ${n} checks`);
 })().catch((e) => { console.error("FAILED after", n, "checks:", e.message, "\n", stderr); if (proc) proc.kill(); process.exit(1); });

@@ -52,8 +52,11 @@ function request(method, url, headers, text) {
     handler(req, res);
   });
 }
+/* one request at a time: each one reads the saved data and writes it back, so two in parallel would erase each other */
+let queue = Promise.resolve();
+const inTurn = (fn) => { const r = queue.then(fn); queue = r.catch(() => {}); return r; };
 const realFetch = window.fetch && window.fetch.bind(window);
-window.fetch = (u, o = {}) => (typeof u === "string" && u.startsWith("/api/") ? request(o.method || "GET", u, o.headers || {}, o.body) : realFetch(u, o));
+window.fetch = (u, o = {}) => (typeof u === "string" && u.startsWith("/api/") ? inTurn(() => request(o.method || "GET", u, o.headers || {}, o.body)) : realFetch(u, o));
 window.BASE = BASE;
 
 /* the app writes links as /path: add the folder of the project site */

@@ -6,9 +6,12 @@ execFileSync(process.execPath, [path.join(__dirname, "build-pages.js"), OUT]);
 let n = 0; const ok = (c, m) => { n++; if (!c) { console.error("FAILED: " + m); process.exit(1); } };
 const data = {}, localStorage = { getItem: (k) => (k in data ? data[k] : null), setItem: (k, v) => { data[k] = String(v); }, removeItem: (k) => { delete data[k]; } };
 const code = fs.readFileSync(path.join(OUT, "pages.js"), "utf8");
-const tab = () => { const window = {}; vm.runInNewContext(code, { window, localStorage, crypto: nodeCrypto.webcrypto, TextEncoder, URL, btoa, console, document: {} }); return async (t, m, p, b) => { const r = await window.fetch("/api" + p, { method: m, headers: t ? { authorization: "Bearer " + t } : {}, body: b && JSON.stringify(b) }), j = await r.json(); return r.ok ? j : { status: r.status, ...j }; }; };
+ok(!/\bFunction\(|\beval\(/.test(code), "no code from strings: the page CSP blocks it");
+const tab = () => { const window = {}; vm.runInNewContext(code, { window, localStorage, crypto: nodeCrypto.webcrypto, TextEncoder, URL, btoa, console, document: {} }, { contextCodeGeneration: { strings: false, wasm: false } }); return async (t, m, p, b) => { const r = await window.fetch("/api" + p, { method: m, headers: t ? { authorization: "Bearer " + t } : {}, body: b && JSON.stringify(b) }), j = await r.json(); return r.ok ? j : { status: r.status, ...j }; }; };
 (async () => {
   const one = tab(), two = tab(), s = await one(null, "POST", "/start", { v: "B" }); ok(s.token && s.v === "B", "start"); await one(s.token, "POST", "/track", { e: "lp_view" });
+  const z = (await one(null, "POST", "/start", { v: "A" })).token, [, zq] = await Promise.all([one(z, "POST", "/track", { e: "lp_view" }), one(z, "GET", "/scan")]);
+  ok((await one(z, "POST", "/scan", { n: zq.n, choice: 0 })).n === 2, "landing A: the question survives a parallel request");
   ok(!(await one(s.token, "POST", "/goal", { date: (await one(s.token, "GET", "/me")).exams[0] })).error, "date from landing B");
   const answer = async (call) => { const q = await call(s.token, "GET", "/scan"), cur = Object.values(JSON.parse(data["aceblix_mvp:data/db.json"]).S).find((x) => x.token === s.token).scan.cur; const it = K.make(cur.c, cur.seed); return call(s.token, "POST", "/scan", { n: q.n, choice: q.n % 3 ? it.a : (it.a + 1) % 4 }); };
   for (let i = 0; i < 3; i++) await answer(one);
@@ -20,7 +23,7 @@ const tab = () => { const window = {}; vm.runInNewContext(code, { window, localS
   for (let i = 0; i < 7; i++) await answer(i % 2 ? one : two);
   const r = await one(s.token, "GET", "/result"); ok(r.of === 10 && r.name, "result"); ok((await one(s.token, "GET", "/lesson/" + r.c)).idea, "lesson");
   ok((await two(s.token, "POST", "/checkout", { plan: "pass" })).access, "test checkout"); ok((await one(null, "GET", "/admin")).buys === 1, "analytics");
-  const demos = fs.readdirSync(path.join(OUT, "demo")).map((f) => f.replace(".html", "")); ok(demos.length === 18, "18 sample pages");
+  const demos = fs.readdirSync(path.join(OUT, "demo")).map((f) => f.replace(".html", "")); ok(demos.length === 20, "20 sample pages");
   for (const d of demos) { const x = await one(null, "POST", "/demo", { stage: d }); ok(x.token && x.url && (await two(x.token, "GET", "/me")).demo, "demo " + d); }
   ok((await one("nope", "GET", "/me")).status === 401, "unknown token");
   const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]));
