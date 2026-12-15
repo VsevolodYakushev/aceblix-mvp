@@ -22,7 +22,7 @@ const seed = () => crypto.randomBytes(4).readUInt32LE(0);
 const hash = (e) => crypto.createHash("sha256").update(db.salt + e).digest("hex");
 
 /* ---------- offer ---------- */
-const PLANS = { pass: { id: "pass", name: "Test Date Pass", price: 99 }, month: { id: "month", name: "Monthly", price: 39 }, year: { id: "year", name: "12 months", price: 149 } };
+const PLANS = { pass: { id: "pass", name: "Test Date Pass", price: 100 }, month: { id: "month", name: "Monthly", price: 39 }, year: { id: "year", name: "12 months", price: 149 } };
 const defaultPlan = (S) => { const d = E.daysTo(S.date); return d === null ? "pass" : d <= 28 ? "month" : d <= 125 ? "pass" : "year"; };
 const until = (S, p) => { const now = Date.now(), d = E.daysTo(S.date); return p === "month" ? now + 30 * E.DAY : p === "year" ? now + 365 * E.DAY : d !== null && d > 0 ? Date.parse(S.date) + E.DAY - 1 : now + 125 * E.DAY; };
 const paid = (S) => !!(S.access && S.access.until > Date.now());
