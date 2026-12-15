@@ -39,11 +39,11 @@ const C = (id, dom, name, d, pre, idea, trap, gen) => concepts.push({ id, dom, n
 /* ---------- Foundations ---------- */
 C("f1", "F", "Order of operations", 1, [], "Work in this order: parentheses, powers, multiplication and division, then addition and subtraction.", "Adding before multiplying because the addition comes first on the page.", (r) => {
   const A = r.i(2, 12), B = r.i(2, 6), d = r.i(1, 5), c = d + r.i(2, 4), k = c - d;
-  return { q: `What is the value of ${A} + ${B} × (${c} − ${d})^2?`, a: num(A + B * k * k), w: [(A + B) * k * k, A + (B * k) ** 2, A + B * (c * c - d * d)].map(num), why: `(${c} − ${d})^2 = ${k * k}. Then ${B} × ${k * k} = ${B * k * k}, and ${A} + ${B * k * k} = ${num(A + B * k * k)}.`, v: Function(`return ${A}+${B}*(${c}-${d})**2`)() === A + B * k * k };
+  return { q: `What is the value of ${A} + ${B} × (${c} − ${d})^2?`, a: num(A + B * k * k), w: [(A + B) * k * k, A + (B * k) ** 2, A + B * (c * c - d * d)].map(num), why: `(${c} − ${d})^2 = ${k * k}. Then ${B} × ${k * k} = ${B * k * k}, and ${A} + ${B * k * k} = ${num(A + B * k * k)}.`, v: A + B * (c - d) ** 2 === A + B * k * k };
 });
 C("f2", "F", "Operations with negative numbers", 1, [], "Subtracting a negative is the same as adding. A product of two negatives is positive.", "Dropping one of the two minus signs.", (r) => {
   const A = r.i(3, 15), B = r.i(2, 7), c = r.i(2, 7), a = -A + B * c;
-  return { q: `What is the value of −${A} − (−${B}) × ${c}?`, a: num(a), w: [-A - B * c, (-A + B) * c, A + B * c, -a].map(num), why: `(−${B}) × ${c} = −${B * c}. Subtracting −${B * c} means adding ${B * c}: −${A} + ${B * c} = ${num(a)}.`, v: Function(`return -${A}-(-${B})*${c}`)() === a };
+  return { q: `What is the value of −${A} − (−${B}) × ${c}?`, a: num(a), w: [-A - B * c, (-A + B) * c, A + B * c, -a].map(num), why: `(−${B}) × ${c} = −${B * c}. Subtracting −${B * c} means adding ${B * c}: −${A} + ${B * c} = ${num(a)}.`, v: -A - -B * c === a };
 });
 C("f3", "F", "Adding and subtracting fractions", 1, [], "Rewrite both fractions with a common denominator, then add the numerators only.", "Adding the denominators too.", (r) => {
   const [b, d] = r.p([[3, 4], [2, 5], [4, 6], [3, 8], [5, 6], [4, 5], [3, 7]]), a = r.i(1, b - 1), c = r.i(1, d - 1), n = a * d + c * b;
@@ -470,6 +470,101 @@ const level2 = (right, len) => (right / len >= 0.6 ? "hard" : "easy");
 
 module.exports = { T, SCAN_LEN, evidence, states, count, nextConcept, rootGap, queue, plan, daysTo, ymd, DAY, moduleItems, level2, WEIGHT };
 
+}, "./topics.js": function (module, exports, require) {
+/* Detailed topics: domain -> unit -> concept -> skills. Used by the dashboards and docs/study-plan.md.
+   Skills describe what a concept covers. Answers are measured per concept, not per skill. Draft: a math teacher has not reviewed it yet. */
+"use strict";
+const units = [
+  { id: "F1", dom: "F", name: "Numbers and fractions", ru: "Числа и дроби", c: ["f1", "f2", "f3", "f4", "f5"] },
+  { id: "F2", dom: "F", name: "Expressions", ru: "Выражения", c: ["f6", "f7", "f10"] },
+  { id: "F3", dom: "F", name: "Powers and roots", ru: "Степени и корни", c: ["f8", "f9"] },
+  { id: "A1", dom: "A", name: "Linear equations", ru: "Линейные уравнения", c: ["a1", "a2", "a3", "a4", "a5"] },
+  { id: "A2", dom: "A", name: "Lines and slope", ru: "Прямые и наклон", c: ["a6", "a7", "a8", "a9", "a10", "a11"] },
+  { id: "A3", dom: "A", name: "Inequalities and systems", ru: "Неравенства и системы", c: ["a12", "a13", "a14", "a15", "a16"] },
+  { id: "M1", dom: "M", name: "Quadratics", ru: "Квадратные выражения и уравнения", c: ["m3", "m4", "m5", "m6", "m7", "m8", "m9", "m10"] },
+  { id: "M2", dom: "M", name: "Exponents, radicals and rational equations", ru: "Степени, корни и дробные уравнения", c: ["m1", "m2", "m14", "m15"] },
+  { id: "M3", dom: "M", name: "Functions and models", ru: "Функции и модели", c: ["m11", "m12", "m13", "m16", "m17"] },
+  { id: "P1", dom: "P", name: "Ratios, rates and percents", ru: "Отношения, скорости и проценты", c: ["p1", "p2", "p3", "p4", "p5"] },
+  { id: "P2", dom: "P", name: "Data and statistics", ru: "Данные и статистика", c: ["p6", "p7", "p8", "p11", "p12"] },
+  { id: "P3", dom: "P", name: "Probability", ru: "Вероятность", c: ["p9", "p10"] },
+  { id: "G1", dom: "G", name: "Angles, area and volume", ru: "Углы, площадь и объём", c: ["g1", "g2", "g10"] },
+  { id: "G2", dom: "G", name: "Triangles and trigonometry", ru: "Треугольники и тригонометрия", c: ["g3", "g4", "g5", "g6", "g11"] },
+  { id: "G3", dom: "G", name: "Circles", ru: "Окружности", c: ["g7", "g8", "g9"] },
+];
+const skills = {
+  f1: ["Work inside parentheses first", "Do powers before multiplying", "Go left to right with × and ÷"],
+  f2: ["Add and subtract across zero", "Find the sign of a product or quotient", "Subtract a negative number"],
+  f3: ["Find a common denominator", "Add and subtract unlike fractions", "Simplify the result"],
+  f4: ["Multiply and cancel common factors", "Divide by multiplying by the reciprocal", "Use mixed numbers as fractions"],
+  f5: ["Turn a fraction into a decimal", "Turn a decimal into a percent and back", "Compare values in different forms"],
+  f6: ["Multiply every term in the parentheses", "Distribute a negative sign", "Factor out a common factor"],
+  f7: ["Spot terms with the same variable and power", "Add coefficients with signs", "Simplify long expressions"],
+  f8: ["Evaluate squares and cubes", "Tell (−3)² from −3²", "Recognize common perfect squares"],
+  f9: ["Pull out perfect square factors", "Combine like radicals", "Check with a decimal estimate"],
+  f10: ["Replace a variable with a number", "Use parentheses for negative values", "Evaluate a formula with two variables"],
+  a1: ["Undo addition, then multiplication", "Keep both sides balanced", "Check by substituting back"],
+  a2: ["Distribute before collecting terms", "Combine like terms on each side", "Handle a minus before parentheses"],
+  a3: ["Move variables to one side", "Move numbers to the other side", "Recognize no solution and infinite solutions"],
+  a4: ["Clear fractions with a common denominator", "Multiply every term", "Solve proportions"],
+  a5: ["Name the unknown", "Translate “more than” and “per”", "Separate a fixed fee from a rate"],
+  a6: ["Subtract in the same order", "Read slope from a graph or table", "Know zero and undefined slope"],
+  a7: ["Read slope and y-intercept", "Rewrite an equation as y = mx + b", "Match an equation to a graph"],
+  a8: ["Say what the slope means in context", "Say what the intercept means in context", "Attach the right units"],
+  a9: ["Use a point and a slope", "Find the line through two points", "Find the missing constant"],
+  a10: ["Give parallel lines equal slopes", "Use the negative reciprocal", "Compare lines in different forms"],
+  a11: ["Set y to 0 for the x-intercept", "Set x to 0 for the y-intercept", "Find slope from Ax + By = C"],
+  a12: ["Flip the sign when dividing by a negative", "Translate “at least” and “at most”", "Test whether a point is a solution"],
+  a13: ["Isolate one variable", "Substitute the whole expression", "Return for the second variable"],
+  a14: ["Multiply to match coefficients", "Add or subtract the equations", "Answer for the value that is asked"],
+  a15: ["Compare slopes and intercepts", "Tell no solution from infinite solutions", "Find the constant that makes lines parallel"],
+  a16: ["Define two variables", "Write a total equation and a value equation", "Answer the question in context"],
+  m1: ["Add exponents when multiplying", "Multiply exponents for a power of a power", "Use zero and negative exponents"],
+  m2: ["Read the denominator as a root", "Change between radical and exponent form", "Simplify powers with fraction exponents"],
+  m3: ["Multiply every pair of terms", "Combine the middle terms", "Square a binomial correctly"],
+  m4: ["Find two numbers by sum and product", "Choose signs", "Factor when the first coefficient is not 1"],
+  m5: ["Recognize a² − b²", "Factor with a coefficient", "Use it to shorten a calculation"],
+  m6: ["Move everything to one side", "Set each factor to 0", "Connect solutions to x-intercepts"],
+  m7: ["Compute b² − 4ac", "Match its sign to 0, 1 or 2 solutions", "Find a constant for one solution"],
+  m8: ["Read the vertex from vertex form", "Use x = −b / 2a", "Use the midpoint of the zeros"],
+  m9: ["Tell a minimum from a maximum", "Find the value, not only its position", "Explain it in a word problem"],
+  m10: ["Use −b / a for the sum", "Use c / a for the product", "Avoid solving when it is not needed"],
+  m11: ["Evaluate f(a)", "Solve f(x) = k", "Read function values from a graph or table"],
+  m12: ["Shift up and down", "Shift left and right", "Find the new vertex or intercept"],
+  m13: ["Turn a percent into a growth factor", "Read the starting value", "Adjust for the time period"],
+  m14: ["Multiply by the common denominator", "Solve the equation that is left", "Reject values that make a denominator 0"],
+  m15: ["Isolate the radical", "Square both sides", "Check for an extra solution"],
+  m16: ["Turn a zero into a factor", "Use f(a) = 0 to test a factor", "Match zeros to a graph"],
+  m17: ["Substitute the line into the parabola", "Count the points of intersection", "Find both coordinates"],
+  p1: ["Set up matching ratios", "Cross multiply", "Tell part-to-part from part-to-whole"],
+  p2: ["Turn a percent into a multiplier", "Find the part or the percent", "Estimate to check"],
+  p3: ["Divide by the original value", "Use multipliers for increase and decrease", "Combine two changes in a row"],
+  p4: ["Write the equation for the original", "Divide by the multiplier", "Avoid taking the percent of the new value"],
+  p5: ["Find the rate for one unit", "Cancel units", "Convert squared and compound units"],
+  p6: ["Add and divide by the count", "Work back from the mean to the sum", "See what an outlier does"],
+  p7: ["Order the values first", "Average the two middle values", "Find the median from a frequency table"],
+  p8: ["Turn the mean into a total", "Subtract the known values", "Find a score needed for a target mean"],
+  p9: ["Divide favorable by total outcomes", "Use the complement", "Read counts from a table"],
+  p10: ["Find the right row or column total", "Read “given that”", "Keep the condition as the new total"],
+  p11: ["Scale a sample to a population", "Use the margin of error", "Judge whether a sample is random"],
+  p12: ["Predict from the line", "Explain its slope", "Compare actual and predicted values"],
+  g1: ["Use a sum of 180°", "Use exterior angles", "Use equal angles in an isosceles triangle"],
+  g2: ["Match the base and its height", "Split a shape into parts", "See how area scales"],
+  g3: ["Identify the hypotenuse", "Find a missing leg", "Spot common triples"],
+  g4: ["Match corresponding sides", "Set up the side ratio", "Use parallel lines to prove similarity"],
+  g5: ["Name opposite, adjacent and hypotenuse", "Choose sine, cosine or tangent", "Find one ratio from another"],
+  g6: ["Know sin x = cos(90° − x)", "Solve for the angle", "Use it inside a right triangle"],
+  g7: ["Tell radius from diameter", "Choose area or circumference", "Work back to the radius"],
+  g8: ["Use the central angle as a fraction of 360°", "Find arc length and sector area", "Convert degrees and radians"],
+  g9: ["Read center and radius", "Watch the signs of the center", "Complete the square"],
+  g10: ["Multiply base area by height", "Find a missing dimension", "See how volume scales"],
+  g11: ["Use 45-45-90 side ratios", "Use 30-60-90 side ratios", "Find them inside squares and equilateral triangles"],
+};
+/* share of the Math section, from the digital SAT specification. Foundations are not a separate SAT domain. */
+const share = { F: null, A: 35, M: 35, P: 15, G: 15 };
+const ru = { F: "Основы", A: "Алгебра", M: "Продвинутая математика", P: "Задачи и анализ данных", G: "Геометрия и тригонометрия" };
+const unitOf = Object.fromEntries(units.flatMap((u) => u.c.map((c) => [c, u])));
+module.exports = { units, skills, share, ru, unitOf };
+
 } };
 const SERVER = function (require, process, __dirname, Buffer, setTimeout, clearTimeout) {
 /* AceBlix MVP server: landing -> adaptive scan -> sign-up -> result -> lesson -> check -> paywall -> test checkout -> plan.
@@ -477,7 +572,7 @@ const SERVER = function (require, process, __dirname, Buffer, setTimeout, clearT
    Start: node server.js   (PORT=5200, DATA_DIR=./data) */
 "use strict";
 const http = require("http"), fs = require("fs"), path = require("path"), crypto = require("crypto");
-const K = require("./content.js"), E = require("./engine.js");
+const K = require("./content.js"), E = require("./engine.js"), U = require("./topics.js");
 const PORT = +process.env.PORT || 5200, HOST = "127.0.0.1", PUB = path.join(__dirname, "public");
 const DATA = process.env.DATA_DIR || path.join(__dirname, "data"), DB = path.join(DATA, "db.json"), EV = path.join(DATA, "events.ndjson");
 fs.mkdirSync(DATA, { recursive: true });
@@ -514,6 +609,9 @@ const goodDate = (d) => /^\d{4}-\d{2}-\d{2}$/.test(d) && !Number.isNaN(Date.pars
 const exams = () => ["2027-03-06", "2027-05-01", "2027-06-05", "2027-08-28", "2027-10-02"].filter((d) => E.daysTo(d) > 0);
 function remember(S, c, sd) { if (!S.mist.some((m) => m.c === c && !m.done)) S.mist.push({ id: id(6), c, seed: sd, step: 0, due: Date.now() + E.DAY, done: false }); }
 const due = (S) => S.mist.filter((m) => !m.done && m.due <= Date.now());
+
+/* activity for the dashboards: what kind of question, on which concept, right or not */
+const act = (S, k, c, ok, t = Date.now()) => { (S.log = S.log || []).push({ t, k, c, ok }); };
 
 /* the concept of the free first lesson: the root gap, or the best next concept if the scan found no gap */
 function firstConcept(S) {
@@ -567,18 +665,18 @@ function testJson(S, t) {
   const m = t.mod, M = t.mods[m];
   return { id: t.id, len: t.len, mod: m + 1, left: Math.max(0, Math.round((M.until - Date.now()) / 1000)), items: M.items.map((x) => pub(K.make(x.c, x.seed))).map(({ q, o, table }) => ({ q, o, table })), picked: M.items.map((x) => (x.pick === undefined ? null : x.pick)) };
 }
-function closeModule(S, t) {
+function closeModule(S, t, now = Date.now()) {
   const M = t.mods[t.mod]; let right = 0;
   M.items.forEach((x) => { const it = K.make(x.c, x.seed); x.ok = x.pick === it.a; if (x.ok) right++; });
   M.right = right;
   if (t.mod === 0) {
     t.lvl = E.level2(right, t.len); t.mod = 1; const used = {}; M.items.forEach((x) => { used[x.c] = 1; });
-    t.mods.push({ items: E.moduleItems(t.len, t.lvl, used, Math.random), until: Date.now() + t.sec * 1000 });
+    t.mods.push({ items: E.moduleItems(t.len, t.lvl, used, Math.random), until: now + t.sec * 1000 });
     ev(S, "test_module1", { right, of: t.len, next: t.lvl }); return;
   }
-  t.end = Date.now(); t.right = t.mods[0].right + t.mods[1].right; t.of = 2 * t.len;
+  t.end = now; t.right = t.mods[0].right + t.mods[1].right; t.of = 2 * t.len;
   /* skipped questions are not evidence of a gap: only answered ones update the map */
-  for (const x of t.mods.flatMap((y) => y.items)) if (x.pick !== undefined) { S.answers.push({ c: x.c, ok: x.ok, src: "test", t: t.end }); if (!x.ok) remember(S, x.c, x.seed); }
+  for (const x of t.mods.flatMap((y) => y.items)) if (x.pick !== undefined) { S.answers.push({ c: x.c, ok: x.ok, src: "test", t: t.end }); act(S, "test", x.c, x.ok, t.end); if (!x.ok) remember(S, x.c, x.seed); }
   ev(S, "test_complete", { right: t.right, of: t.of, level: t.lvl });
 }
 function testResult(t) {
@@ -595,8 +693,39 @@ function buy(S, plan, payer) {
   ev(S, "purchase", { plan, value: p.price, payer, test_mode: true }); save(); return S.access;
 }
 function parentJson(S) {
-  const m = mapJson(S), n = nextStep(S), last = S.tests.filter((t) => t.end).slice(-1)[0];
-  return { name: S.name || "Your student", date: S.date, days: E.daysTo(S.date), map: m, scan: S.scan.done, closed: S.closed.map((x) => ({ name: K.byId[x.c].name, t: x.t })), next: n.name || null, answered: S.answers.filter((a) => a.src !== "check").length, active: S.days.length, test: last ? { right: last.right, of: last.of, t: last.end } : null, paid: paid(S), access: S.access, ...plansJson(S) };
+  const D = dashJson(S), m = mapJson(S), n = nextStep(S), last = S.tests.filter((t) => t.end).slice(-1)[0];
+  return { name: S.name || "Your student", date: S.date, days: E.daysTo(S.date), map: m, scan: S.scan.done, closed: S.closed.map((x) => ({ name: K.byId[x.c].name, t: x.t })), next: n.name || null, answered: S.answers.filter((a) => a.src !== "check").length, active: S.days.length, test: last ? { right: last.right, of: last.of, t: last.end } : null, paid: paid(S), access: S.access, ...plansJson(S),
+    dash: { activity: D.activity, studied: D.active, closed14: D.closed14, total: D.total, count: D.count, domains: D.domains.map(({ name, share, count }) => ({ name, share, count })), tests: D.tests.map(({ t, right, of }) => ({ t, right, of })), week: (D.plan.weeks[0] || []).map((x) => ({ date: x.date, type: x.type, items: x.items.map((i) => i.name) })), focus: E.queue(S).filter((x) => x.state === "gap").slice(0, 3).map((x) => ({ name: x.name, unit: U.unitOf[x.id].name, skill: U.skills[x.id][0], opens: K.des[x.id].size })), tips: parentTips(S, D) } };
+}
+
+/* ---------- dashboards: the student sees everything, the parent sees progress without single answers ---------- */
+function dashJson(S) {
+  const st = E.states(S), now = Date.now(), log = S.log || S.answers.map((a) => ({ t: a.t, k: a.src, c: a.c, ok: a.ok })), p = E.plan(S), from = E.ymd(now - 13 * E.DAY);
+  const days = Array.from({ length: 14 }, (x, i) => { const d = E.ymd(now - (13 - i) * E.DAY); return { date: d, n: log.filter((a) => E.ymd(a.t) === d).length }; });
+  const weeks = []; for (let i = 0; i < p.days.length; i += 7) weeks.push(p.days.slice(i, i + 7).map((d) => ({ date: d.date, type: d.type, items: (d.items || []).map((x) => ({ id: x.id, name: x.name, state: x.state, unit: U.unitOf[x.id].name })) })));
+  return {
+    name: S.name, date: S.date, days: E.daysTo(S.date), streak: streak(S), paid: paid(S), next: nextStep(S), due: due(S).length, count: E.count(st), total: K.concepts.length,
+    activity: days, active: days.filter((d) => d.n).length, asked: days.reduce((n, d) => n + d.n, 0),
+    closed: S.closed.map((x) => ({ c: x.c, name: K.byId[x.c].name, t: x.t })).reverse(), closed14: S.closed.filter((x) => E.ymd(x.t) >= from).length,
+    domains: Object.keys(K.domains).map((d) => ({ id: d, name: K.domains[d], share: U.share[d], count: E.count(Object.fromEntries(K.concepts.filter((c) => c.dom === d).map((c) => [c.id, st[c.id]]))), units: U.units.filter((u) => u.dom === d).map((u) => ({ id: u.id, name: u.name, cells: u.c.map((c) => ({ id: c, name: K.byId[c].name, s: st[c] })) })) })),
+    plan: { weeks, fits: p.fits, total: p.total, left: p.left, horizon: p.horizon }, tests: S.tests.filter((t) => t.end).map((t) => ({ id: t.id, t: t.end, right: t.right, of: t.of, lvl: t.lvl })),
+  };
+}
+/* one concept in depth: skills, results, the weak chain below it and what it opens */
+function topicJson(S, c) {
+  const st = E.states(S), k = K.byId[c], log = (S.log || []).filter((a) => a.c === c), chain = [], weak = (x) => st[x] === "gap" || st[x] === "risk"; let at = c;
+  while (at) { chain.push({ id: at, name: K.byId[at].name, s: st[at] }); const pre = K.byId[at].pre; at = pre.find((x) => st[x] === "gap") || pre.find(weak); }
+  const win = S.closed.find((x) => x.c === c);
+  return { id: c, name: k.name, dom: K.domains[k.dom], unit: U.unitOf[c].name, s: st[c], skills: U.skills[c], chain, pre: k.pre.map((x) => ({ id: x, name: K.byId[x].name, s: st[x] })), opens: K.concepts.filter((x) => x.pre.includes(c)).map((x) => ({ id: x.id, name: x.name, s: st[x.id] })), right: log.filter((a) => a.ok).length, of: log.length, last: log.length ? Math.max(...log.map((a) => a.t)) : null, closed: win ? win.t : null, open: open(S, c) };
+}
+/* suggestions for a parent: about time and talk, never about talent or a score */
+function parentTips(S, d) {
+  const out = [], n = d.closed[0] && d.closed[0].name, test = (d.plan.weeks[0] || []).find((x) => x.type === "test");
+  if (!S.date) out.push({ k: "date" }); else if (d.days > 21) out.push({ k: "register", date: S.date });
+  if (n) out.push({ k: "explain", name: n });
+  if (test && paid(S)) out.push({ k: "test", date: test.date });
+  if (d.activity.slice(-3).every((x) => !x.n)) out.push({ k: "pause" });
+  return out;
 }
 
 /* ---------- emails the product would send (preview only) ---------- */
@@ -616,7 +745,25 @@ function outbox(S) {
 const EXAMPLES = [{ label: "Quadratics", seed: 11, steps: ["m6", "m4", "m3", "f6"] }, { label: "Systems of equations", seed: 12, steps: ["a13", "a2", "f6", "f1"] }, { label: "Exponential growth", seed: 13, steps: ["m13", "p3", "p2", "f5"] }];
 
 /* ---------- sample students for direct links (local build): never counted in analytics ---------- */
-const DEMO = { signup: [0, "/signup"], onboarding: [1, "/onboarding"], scan: [2, "/scan"], result: [3, "/result"], lesson: [3, "/lesson/"], check: [3, "/check/"], study: [4, "/study"], map: [4, "/map"], plan: [4, "/plan"], prices: [4, "/plans"], checkout: [4, "/checkout/pass"], share: [4, "/share"], parent: [4, "/p/"], review: [5, "/review"], paid: [5, "/study"], tests: [5, "/tests"], "test-result": [5, "/tests/"], account: [5, "/account"] };
+const DEMO = { dashboard: [6, "/dashboard"], "parent-dashboard": [6, "/p/"], signup: [0, "/signup"], onboarding: [1, "/onboarding"], scan: [2, "/scan"], result: [3, "/result"], lesson: [3, "/lesson/"], check: [3, "/check/"], study: [4, "/study"], map: [4, "/map"], plan: [4, "/plan"], prices: [4, "/plans"], checkout: [4, "/checkout/pass"], share: [4, "/share"], parent: [4, "/p/"], review: [5, "/review"], paid: [5, "/study"], tests: [5, "/tests"], "test-result": [5, "/tests/"], account: [5, "/account"] };
+function demoHistory(S, weak, now) {
+  const START = 17, at = (d, min = 0) => now - d * E.DAY + min * 60000 - 3600000, first = S.first;
+  S.t = S.signed = at(START); S.days = []; S.log = []; S.answers.forEach((a) => { a.t = at(START); act(S, a.src === "check" ? "check" : "scan", a.c, a.ok, a.t); });
+  S.closed.forEach((x) => { x.t = at(START); }); Object.assign(S.les[first], { t: at(START), opened: at(START), passed: at(START) }); S.access.t = S.buys[0].t = at(START); weak.delete(first);
+  for (let d = START; d >= 0; d--) {
+    if ([14, 9, 8, 3].includes(d)) continue; S.days.push(E.ymd(now - d * E.DAY)); if (d === START || d === 0) continue;
+    if (d === 11 || d === 1) {
+      const t = { id: id(6), t: at(d), len: 10, sec: 960, mod: 0, lvl: null, mods: [{ items: E.moduleItems(10, "mid", {}, Math.random), until: at(d) + 960000 }] }; S.tests.push(t); const found = new Set(d === 1 ? ["p1", "g4"] : []);
+      if (d === 1) [...found].forEach((c, i) => { t.mods[0].items[i] = { c, seed: seed() }; });
+      for (let m = 0; m < 2; m++) { t.mods[m].items.forEach((x, i) => { const a = K.make(x.c, x.seed).a; x.pick = weak.has(x.c) || found.has(x.c) || (d === 11 && i % 4 === 3) ? (a + 1) % 4 : a; }); closeModule(S, t, at(d, 32)); } found.forEach((c) => { for (let i = 0; i < 2 && E.states(S)[c] !== "gap"; i++) { S.answers.push({ c, ok: false, src: "review", t: at(d, 40) }); act(S, "review", c, false, at(d, 40)); } }); continue;
+    }
+    const q = E.queue(S)[0]; if (!q) continue; const c = q.id, was = E.states(S)[c], miss = d % 5 === 0, tries = miss ? 2 : 1;
+    for (let i = 0; i < 3 * tries; i++) act(S, "check", c, miss && i < 2 ? false : i % 3 !== 1 || d % 2 === 0, at(d, i));
+    if (d % 3 === 1) S.mist.slice(0, 2).forEach((m, i) => act(S, "review", m.c, i === 0, at(d, 20 + i)));
+    S.les[c] = { t: at(d), opened: at(d), tries, passed: at(d, 9), ex: [seed(), seed(), seed()] }; S.answers.push({ c, ok: true, src: "check", t: at(d, 9) }); S.closed.push({ c, t: at(d, 9), was }); weak.delete(c);
+  }
+  S.mist.forEach((m, i) => { m.due = i < 3 ? now - 1 : now + (i % 5 + 1) * E.DAY; });
+}
 function demo(stage) {
   need(Object.prototype.hasOwnProperty.call(DEMO, stage), 404, "No such demo page."); const [lv, url] = DEMO[stage], old = Object.values(db.S).filter((x) => x.demo); old.slice(0, Math.max(0, old.length - 30)).forEach((x) => { delete db.S[x.token]; });
   const S = newS("A", {}), weak = new Set(["m3", ...K.des.m3]), now = Date.now(); S.demo = true;
@@ -626,8 +773,9 @@ function demo(stage) {
   if (lv >= 4) { S.les[f] = { t: now, opened: now, tries: 1, passed: now, ex: [seed(), seed(), seed()] }; const was = E.states(S)[f]; S.answers.push({ c: f, ok: true, src: "check", t: now }); S.closed.push({ c: f, t: now, was }); }
   if (lv >= 5) { buy(S, "pass", "student"); S.mist.forEach((m) => { m.due = now - 1; }); }
   if (stage === "test-result") { const t = { id: id(6), t: now, len: 10, sec: 960, mod: 0, lvl: null, mods: [{ items: E.moduleItems(10, "mid", {}, Math.random), until: now + 960000 }] }; S.tests.push(t); for (let m = 0; m < 2; m++) { t.mods[m].items.forEach((x) => { const a = K.make(x.c, x.seed).a; x.pick = weak.has(x.c) ? (a + 1) % 4 : a; }); closeModule(S, t); } }
-  if (stage === "parent") S.parent = id(); save();
-  return { token: S.token, url: url + ({ lesson: f, check: f, parent: S.parent, "test-result": (S.tests[0] || {}).id }[stage] || "") };
+  if (lv >= 6) demoHistory(S, weak, now);
+  if (stage === "parent" || stage === "parent-dashboard") S.parent = id(); save();
+  return { token: S.token, url: url + ({ lesson: f, check: f, parent: S.parent, "parent-dashboard": S.parent, "test-result": (S.tests[0] || {}).id }[stage] || "") };
 }
 
 /* ---------- analytics ---------- */
@@ -653,6 +801,7 @@ const R = {
   "POST /api/login": (b) => { const S = Object.values(db.S).find((x) => x.email && x.email === hash(String(b.email || "").trim().toLowerCase())); need(S, 404, "We can't find an account with this email. Start with the free questions."); const k = id(); db.links[k] = { token: S.token, t: Date.now() }; save(); return { link: "/auth/" + k }; },
   "POST /api/auth": (b) => { const l = db.links[b.k]; need(l && Date.now() - l.t < 30 * 60000, 410, "This link has expired. Ask for a new one."); delete db.links[b.k]; const S = db.S[l.token]; once(S, "link_open"); save(); return { token: S.token, next: nextStep(S), onboarded: S.ob }; },
   "GET /api/admin": () => admin(),
+  "GET /api/topics": () => Object.keys(K.domains).map((d) => ({ id: d, name: K.domains[d], ru: U.ru[d], share: U.share[d], units: U.units.filter((u) => u.dom === d).map((u) => ({ name: u.name, ru: u.ru, topics: u.c.map((c) => ({ name: K.byId[c].name, skills: U.skills[c], pre: K.byId[c].pre.map((x) => K.byId[x].name) })) })) })),
   "GET /api/example": () => EXAMPLES.map((x) => ({ label: x.label, q: K.make(x.steps[0], x.seed).q, steps: x.steps.map((c, i) => ({ c, name: K.byId[c].name, ok: i === x.steps.length - 1 })) })),
   "POST /api/demo": (b) => demo(b.stage),
   "GET /api/outbox": () => Object.values(db.S).filter((S) => S.email).slice(-20).reverse().map((S) => ({ id: S.id, name: S.name, mail: outbox(S) })),
@@ -660,12 +809,13 @@ const R = {
 const A = {   // need a session
   "POST /api/track": (S, b) => { need(CLIENT.has(b.e), 422, "Unknown event."); const p = {}; if (b.p && typeof b.p === "object") for (const k of ["plan", "from", "place"]) if (typeof b.p[k] === "string") p[k] = b.p[k].slice(0, 40); if (["lp_view", "signup_view", "result_view"].includes(b.e)) once(S, b.e, p); else { S.seen[b.e] = S.seen[b.e] || Date.now(); ev(S, b.e, p); } save(); return {}; },
   "GET /api/me": (S) => { touch(S); const r = meJson(S); save(); return r; },
+  "GET /api/dash": (S) => { need(S.scan.done >= E.SCAN_LEN, 409, "Finish the 10 questions first."); return dashJson(S); },
   "GET /api/scan": (S) => scanJson(S),
   "POST /api/scan": (S, b) => {
     need(S.scan.cur && S.scan.done < E.SCAN_LEN, 409, "No open question."); need(S.scan.done < 3 || (S.email && S.ob), 403, "Save your map first."); need(validChoice(b.choice) && b.n === S.scan.done + 1, 422, "Choose an answer.");
     const it = scanItem(S), ok = b.choice === it.a; once(S, "scan_start");
     S.answers.push({ c: it.c, ok, idk: b.choice === -1, src: "scan", t: Date.now() }); if (!ok) remember(S, it.c, it.seed);
-    S.scan.cur = null; S.scan.done++; ev(S, "scan_answer", { n: S.scan.done, concept: it.c, ok, idk: b.choice === -1 });
+    act(S, "scan", it.c, ok); S.scan.cur = null; S.scan.done++; ev(S, "scan_answer", { n: S.scan.done, concept: it.c, ok, idk: b.choice === -1 });
     if (S.scan.done === E.SCAN_LEN) { const f = firstConcept(S); ev(S, "scan_complete", { right: S.answers.filter((a) => a.ok).length, root: S.firstIsGap ? f : null }); }
     save(); return scanJson(S);
   },
@@ -691,7 +841,7 @@ const A = {   // need a session
   "GET /api/mistakes": (S) => ({ due: due(S).map((m) => ({ id: m.id, item: pub(K.make(m.c, m.seed)), step: m.step })), later: S.mist.filter((m) => !m.done && m.due > Date.now()).map((m) => ({ name: K.byId[m.c].name, due: m.due })), done: S.mist.filter((m) => m.done).length }),
   "POST /api/mistakes": (S, b) => {   // repeats after 1, 3 and 7 days with new numbers; a miss starts over
     const m = S.mist.find((x) => x.id === b.id && !x.done); need(m && m.due <= Date.now(), 404, "This question is not due."); need(validChoice(b.choice), 422, "Choose an answer.");
-    const it = K.make(m.c, m.seed), ok = b.choice === it.a; m.step = ok ? m.step + 1 : 0; m.done = m.step >= 3; m.due = Date.now() + [1, 3, 7][Math.min(m.step, 2)] * E.DAY; m.seed = seed(); ev(S, "mistake_review", { concept: m.c, ok, step: m.step }); save(); return reveal(it, b.choice);
+    const it = K.make(m.c, m.seed), ok = b.choice === it.a; m.step = ok ? m.step + 1 : 0; m.done = m.step >= 3; m.due = Date.now() + [1, 3, 7][Math.min(m.step, 2)] * E.DAY; m.seed = seed(); act(S, "review", m.c, ok); ev(S, "mistake_review", { concept: m.c, ok, step: m.step }); save(); return reveal(it, b.choice);
   },
   "POST /api/test/start": (S, b) => {
     need(paid(S), 402, "Practice tests are part of full access."); expire(S); let t = curTest(S);
@@ -703,6 +853,7 @@ const A = {   // need a session
   "POST /api/test/submit": (S, b) => { expire(S); const t = curTest(S) || S.tests[S.tests.length - 1]; need(t, 404, "No test."); if (!t.end && b.mod === t.mod + 1) closeModule(S, t); save(); return t.end ? { end: true, id: t.id } : testJson(S, t); },
 };
 const X = [   // routes with a parameter
+  ["GET", /^\/api\/topic\/(\w+)$/, (S, b, c) => { need(Object.prototype.hasOwnProperty.call(K.byId, c), 404, "No such topic."); need(S.scan.done >= E.SCAN_LEN, 409, "Finish the 10 questions first."); return topicJson(S, c); }],
   ["GET", /^\/api\/lesson\/(\w+)$/, (S, b, c) => {
     need(K.byId[c], 404, "No such lesson."); need(S.scan.done >= E.SCAN_LEN, 409, "Finish the 10 questions first."); firstConcept(S); need(open(S, c), 402, "This lesson is part of full access.");
     const L = (S.les[c] = S.les[c] || { t: Date.now(), tries: 0, passed: false, ex: [seed(), seed(), seed()] }); if (!L.opened) { L.opened = Date.now(); ev(S, "lesson_open", { concept: c }); } save();
@@ -716,7 +867,7 @@ const X = [   // routes with a parameter
   }],
   ["POST", /^\/api\/check\/(\w+)\/answer$/, (S, b, c) => {
     const k = S.chk; need(k && k.c === c && k.i < 3 && b.i === k.i, 409, "Start the check first."); need(validChoice(b.choice), 422, "Choose an answer.");
-    const it = K.make(c, k.seeds[k.i]), ok = b.choice === it.a, before = E.states(S)[c]; k.ok.push(ok); k.i++; const r = { ...reveal(it, b.choice), i: k.i };
+    const it = K.make(c, k.seeds[k.i]), ok = b.choice === it.a, before = E.states(S)[c]; act(S, "check", c, ok); k.ok.push(ok); k.i++; const r = { ...reveal(it, b.choice), i: k.i };
     if (k.i < 3) r.item = pub(K.make(c, k.seeds[k.i]));
     else {
       r.done = true; r.right = k.ok.filter(Boolean).length; r.passed = r.right >= 2; const L = S.les[c];
@@ -752,7 +903,7 @@ const server = http.createServer(async (req, res) => {
       throw new Err(404, "Not found.");
     }
     if (req.method !== "GET") throw new Err(405, "Method not allowed.");
-    const f = ["/app.js", "/app.css", "/admin.js", "/favicon.svg"].includes(p) ? p.slice(1) : p === "/admin" || p === "/links" ? p.slice(1) + ".html" : "index.html";
+    const f = ["/app.js", "/app.css", "/admin.js", "/team.js", "/favicon.svg"].includes(p) ? p.slice(1) : ["/admin", "/links", "/research", "/insights", "/topics"].includes(p) ? p.slice(1) + ".html" : "index.html";
     return send(res, 200, fs.readFileSync(path.join(PUB, f)), MIME[path.extname(f)]);
   } catch (e) { if (!(e instanceof Err)) console.error(e); if (!res.headersSent) send(res, e.code > 399 && e.code < 600 ? e.code : 500, { error: e instanceof Err ? e.message : "Something went wrong. Try again.", ...(e.extra || {}) }); }
 });
@@ -814,8 +965,11 @@ function request(method, url, headers, text) {
     handler(req, res);
   });
 }
+/* one request at a time: each one reads the saved data and writes it back, so two in parallel would erase each other */
+let queue = Promise.resolve();
+const inTurn = (fn) => { const r = queue.then(fn); queue = r.catch(() => {}); return r; };
 const realFetch = window.fetch && window.fetch.bind(window);
-window.fetch = (u, o = {}) => (typeof u === "string" && u.startsWith("/api/") ? request(o.method || "GET", u, o.headers || {}, o.body) : realFetch(u, o));
+window.fetch = (u, o = {}) => (typeof u === "string" && u.startsWith("/api/") ? inTurn(() => request(o.method || "GET", u, o.headers || {}, o.body)) : realFetch(u, o));
 window.BASE = BASE;
 
 /* the app writes links as /path: add the folder of the project site */

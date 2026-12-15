@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>AceBlix: инсайты по SAT Math</title>
+<link rel="icon" href="/aceblix-mvp/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/aceblix-mvp/app.css">
+</head>
+<body>
+<header class="top"><div class="wrap"><nav aria-label="Страницы команды"><a href="/aceblix-mvp/links">Все ссылки</a><a href="/aceblix-mvp/research">Конкуренты</a><a href="/aceblix-mvp/insights" aria-current="page">Инсайты</a><a href="/aceblix-mvp/topics">Темы</a></nav></div></header>
+<main class="page"><div class="wrap stack l">
+  <div class="stack s"><h1>Инсайты по SAT Math</h1><p class="lead">Как устроен экзамен, что мешает ученикам и что из этого следует для продукта. Собрано в декабре 2026.</p></div>
+
+  <section class="stack"><h2>Экзамен в цифрах</h2>
+    <div class="stats"><div><span class="big">517</span><span class="small mute">средний балл Math, выпуск 2026</span></div><div><span class="big">42 %</span><span class="small mute">достигли уровня готовности к колледжу по обеим секциям</span></div><div><span class="big">1,95 млн</span><span class="small mute">выпускников 2026 сдавали SAT</span></div><div><span class="big">44</span><span class="small mute">вопроса Math за 70 минут</span></div></div>
+    <p class="small mute">Цифры College Board в пересказе прессы: <a href="https://www.highereddive.com/news/sat-scores-are-up-across-the-board-for-class-of-2026/831811/" rel="noopener noreferrer">Higher Ed Dive</a>, <a href="https://progresslearning.com/news-blog/class-of-2026-sat-results/" rel="noopener noreferrer">Progress Learning</a>. Сам отчёт мы не открывали. Структура секции: <a href="https://satsuite.collegeboard.org/sat/whats-on-the-test/math" rel="noopener noreferrer">College Board</a>.</p>
+    <div class="subj" role="group" aria-label="Доли разделов в секции Math">
+      <div><span><b>Algebra</b><span class="small mute">линейные уравнения, прямые, системы</span></span><div class="bar lg"><span style="width:35%"></span></div><span>около 35 %</span></div>
+      <div><span><b>Advanced Math</b><span class="small mute">квадратные уравнения, функции, степени</span></span><div class="bar lg"><span style="width:35%"></span></div><span>около 35 %</span></div>
+      <div><span><b>Problem-Solving and Data Analysis</b><span class="small mute">проценты, отношения, статистика</span></span><div class="bar lg"><span style="width:15%"></span></div><span>около 15 %</span></div>
+      <div><span><b>Geometry and Trigonometry</b><span class="small mute">треугольники, окружности, объём</span></span><div class="bar lg"><span style="width:15%"></span></div><span>около 15 %</span></div>
+    </div>
+  </section>
+
+  <section class="stack s"><h2>Что из этого следует</h2><ol class="steps">
+    <li><h3>Начинать с алгебры и квадратных уравнений</h3><p>Два раздела дают около 70 % секции. Поэтому при равных пробелах план ставит их выше. Посмотрите <a href="/aceblix-mvp/demo/plan">план</a>.</p></li>
+    <li><h3>Первый модуль влияет на второй</h3><p>Экзамен адаптивный: после первого модуля второй становится сложнее или легче. Так же работает <a href="/aceblix-mvp/demo/test-result">пробный тест в демо</a>.</p></li>
+    <li><h3>Четверть ответов ученик вводит сам</h3><p>Примерно 25 % вопросов идут без вариантов ответа. В демо таких вопросов пока нет, это первый пробел самого продукта.</p></li>
+  </ol></section>
+
+  <section class="stack s"><h2>Что говорят ученики и родители</h2><p>Основа: 210 отзывов на 7 приложений в App Store США, 22 высказывания на форуме College Confidential и подсказки Google. Reddit не изучен, родительских отзывов мало.</p><div class="tbl"><table class="wide">
+    <tr><th>Что повторяется</th><th>Уверенность</th><th>Что делать в продукте</th></tr>
+    <tr><td><b>Занимаюсь, а балл не растёт.</b> Ученик решает тест за тестом и не знает, что менять.</td><td>высокая</td><td>Показывать причину ошибки и один следующий шаг: <a href="/aceblix-mvp/demo/result">результат</a></td></tr>
+    <tr><td><b>Цена появилась после анкеты.</b> Люди злятся, когда бесплатное приложение закрывается после опроса.</td><td>высокая</td><td>Писать до старта, что бесплатно и сколько стоит остальное: <a href="/aceblix-mvp/lp/a">лендинг</a></td></tr>
+    <tr><td><b>Верный ответ засчитан как ошибка.</b> После этого ученик не верит ни вопросам, ни AI.</td><td>высокая</td><td>Проверять каждый вопрос и дать кнопку «сообщить об ошибке». Кнопки в демо пока нет</td></tr>
+    <tr><td><b>Зачем платить, если есть Khan.</b> Новое приложение сравнивают с бесплатным.</td><td>высокая</td><td>Сравнивать с ценой репетитора и показывать карту до оплаты</td></tr>
+    <tr><td><b>Не знаю, что учить сегодня.</b> Выбор темы съедает время занятия.</td><td>высокая</td><td>Открывать кабинет с одной темой на сегодня: <a href="/aceblix-mvp/demo/dashboard">дашборд</a></td></tr>
+    <tr><td><b>Ошибаюсь по невнимательности.</b> Тема знакома, но не хватает времени или внимания.</td><td>средняя</td><td>Отличать пробел от спешки. Нужна отметка причины ошибки</td></tr>
+    <tr><td><b>Ребёнок теряет уверенность.</b> Родителю важен не только балл.</td><td>низкая, мало голосов</td><td>Писать спокойно, показывать закрытые темы: <a href="/aceblix-mvp/demo/parent-dashboard">отчёт</a></td></tr>
+  </table></div></section>
+
+  <section class="stack s"><h2>Что ищут в Google</h2><p>Объёмов и цены клика у нас нет: нужен доступ к Keyword Planner. Порядок ниже взят из подсказок поиска и смысла запроса.</p><div class="tbl"><table>
+    <tr><th>Запрос</th><th>Кто ищет</th><th>Куда вести</th></tr>
+    <tr><td>how to improve sat math score</td><td>ученик, чей балл застрял</td><td><a href="/aceblix-mvp/lp/c">C. Пример причины</a></td></tr>
+    <tr><td>sat math practice</td><td>ученик, готовый решать</td><td><a href="/aceblix-mvp/lp/a">A. Сразу вопросы</a></td></tr>
+    <tr><td>sat math prep</td><td>ученик с датой экзамена</td><td><a href="/aceblix-mvp/lp/b">B. Дата экзамена</a></td></tr>
+    <tr><td>sat tutor cost</td><td>родитель, который сравнивает цены</td><td>нужен отдельный лендинг для родителя</td></tr>
+  </table></div></section>
+
+  <section class="stack s"><h2>Когда растёт спрос</h2><p>Это гипотеза по календарю экзаменов, её надо проверить на данных поиска.</p><div class="tbl"><table>
+    <tr><th>Период</th><th>Что происходит</th></tr>
+    <tr><td>Декабрь и январь</td><td>приходят баллы, ученики ищут, как их поднять</td></tr>
+    <tr><td>Февраль–апрель</td><td>подготовка к 6 марта и 1 мая, ожидаемый пик</td></tr>
+    <tr><td>Май и июнь</td><td>последний тест учебного года, 5 июня</td></tr>
+    <tr><td>Июль и август</td><td>летняя подготовка к тесту 28 августа</td></tr>
+  </table></div><p class="small mute">Даты 2027 года перед запуском сверьте с College Board.</p></section>
+</div></main>
+</body>
+</html>
