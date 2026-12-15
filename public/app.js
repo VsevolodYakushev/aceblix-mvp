@@ -3,6 +3,8 @@
 const $app = document.getElementById("app");
 const store = { get: (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) { /* private mode */ } } };
 let token = store.get("mvp_token"), leave = null;
+const BASE = window.BASE || "";   // folder of the GitHub Pages demo, empty on the local server
+const here = (p = location.pathname) => (BASE && p.startsWith(BASE) ? p.slice(BASE.length) : p).replace(/(.)\/$/, "$1") || "/";
 const esc = (s) => String(s === null || s === undefined ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const fmt = (s) => esc(s).replace(/\{([^{}/]+)\/([^{}/]+)\}/g, '<span class="fr"><span>$1</span><span>$2</span></span>').replace(/\^\(([^()]+)\)|\^(−?\w+)/g, (m, a, b) => "<sup>" + (a || b) + "</sup>");
 const day = (d, o) => new Date(d + (String(d).length === 10 ? "T12:00:00" : "")).toLocaleDateString("en-US", o || { month: "long", day: "numeric", year: "numeric" });
@@ -29,8 +31,8 @@ async function session(want) {
 const LOGO = '<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="#15121F"/><path d="M18.5 5 8 18h6.5L13 27l11-13.5h-6.8z" fill="#fff"/></svg>';
 const logo = `<a class="logo" href="/">${LOGO}<span>Ace<b>Blix</b></span></a>`;
 const NAV = [["/study", "Study"], ["/map", "Map"], ["/plan", "Plan"], ["/review", "Review"], ["/tests", "Tests"], ["/account", "Account"]];
-const demoBar = () => (store.get("mvp_demo") ? '<div class="local"><div class="wrap">Sample student with made-up answers. <a href="/links">All links</a> or <a href="/fresh">start as a new visitor</a></div></div>' : "");
-const bar = (nav) => `${demoBar()}<header class="top"><div class="wrap">${logo}${nav ? `<nav aria-label="Main">${NAV.map(([h, t]) => `<a href="${h}"${location.pathname === h ? ' aria-current="page"' : ""}>${t}</a>`).join("")}</nav>` : ""}</div></header>`;
+const demoBar = () => (store.get("mvp_demo") ? '<div class="local"><div class="wrap">Sample student with made-up answers. <a href="/links">All links</a> or <a href="/fresh">start as a new visitor</a></div></div>' : BASE ? '<div class="local"><div class="wrap">Demo version. Your answers stay in this browser. No emails are sent and nothing is charged.</div></div>' : "");
+const bar = (nav) => `${demoBar()}<header class="top"><div class="wrap">${logo}${nav ? `<nav aria-label="Main">${NAV.map(([h, t]) => `<a href="${h}"${here() === h ? ' aria-current="page"' : ""}>${t}</a>`).join("")}</nav>` : ""}</div></header>`;
 const shell = (html, o = {}) => { $app.innerHTML = `${bar(o.nav !== false)}<main class="page"><div class="wrap ${o.w || ""}">${html}</div></main>`; focus(); };
 const focus = () => { const h = $("h1"); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } };
 const STATE = { known: "Confirmed", likely: "Probably known", gap: "Gap", risk: "At risk", open: "Not checked" };
@@ -136,7 +138,7 @@ async function signup() {
     <form class="stack" id="f" novalidate><label class="f">Email<input type="email" name="email" autocomplete="email" required></label><label class="tick"><input type="checkbox" name="age"><span>I'm 13 or older</span></label><button class="btn wide" type="submit">Save my map</button><p class="err" role="alert"></p></form><p class="small mute">No password and no card. Already have an account? <a href="/login">Sign in</a></p></div>`, { nav: false, w: "slim" });
   form("#f", async (f) => linkScreen((await api("POST", "/signup", { email: f.email.value, age: f.age.checked })).link));
 }
-const linkScreen = (link) => shell(`<div class="stack"><h1>Check your email</h1><p>The product will send a sign-in link here.</p><div class="note"><b>Local test build:</b> no email is sent. Use this button instead.</div><a class="btn" href="${esc(link)}">Open the sign-in link</a></div>`, { nav: false, w: "slim" });
+const linkScreen = (link) => shell(`<div class="stack"><h1>Check your email</h1><p>The product will send a sign-in link here.</p><div class="note"><b>Test build:</b> no email is sent. Use this button instead.</div><a class="btn" href="${esc(link)}">Open the sign-in link</a></div>`, { nav: false, w: "slim" });
 async function login() {
   shell(`<div class="stack"><h1>Sign in</h1><form class="stack" id="f" novalidate><label class="f">Email<input type="email" name="email" autocomplete="email" required></label><button class="btn wide" type="submit">Get a sign-in link</button><p class="err" role="alert"></p></form><p class="small mute">New here? <a href="/">Start with the free questions</a></p></div>`, { nav: false, w: "slim" });
   form("#f", async (f) => linkScreen((await api("POST", "/login", { email: f.email.value })).link));
@@ -280,8 +282,8 @@ async function checkout(k) {
 }
 const thanks = (a, n) => shell(`<div class="stack win"><h1>Full access is open</h1><p class="lead">${esc(a.name)}, until ${day(new Date(a.until).toISOString().slice(0, 10))}.</p><div class="row"><a class="btn" href="${stepUrl(n)}">${n.type === "lesson" ? "Start: " + esc(n.name) : "Continue"}</a><a class="btn sec" href="/plan">See my plan</a></div></div>`, { w: "narrow" });
 async function share() {
-  const me = await guard(); if (!me) return; const url = location.origin + (await api("POST", "/parent")).link;
-  shell(`<div class="stack"><h1>Share with a parent</h1><p class="lead">They will see your map, the gaps you closed and your next step.${me.paid ? "" : " They can also pay from that page."} They won't see your answers.</p><label class="f">Link<input type="text" id="u" readonly value="${esc(url)}"></label><div class="row"><button class="btn" id="cp">Copy link</button><a class="btn sec" href="${esc(url)}">See what they see</a></div><p role="status" id="ok" class="small"></p></div>`, { w: "narrow" });
+  const me = await guard(); if (!me) return; const url = location.origin + BASE + (await api("POST", "/parent")).link;
+  shell(`<div class="stack"><h1>Share with a parent</h1><p class="lead">They will see your map, the gaps you closed and your next step.${me.paid ? "" : " They can also pay from that page."} They won't see your answers.</p><label class="f">Link<input type="text" id="u" readonly value="${esc(url)}"></label><div class="row"><button class="btn" id="cp">Copy link</button><a class="btn sec" href="${esc(url)}">See what they see</a></div>${BASE ? '<p class="small mute">In this demo the link opens only in this browser.</p>' : ""}<p role="status" id="ok" class="small"></p></div>`, { w: "narrow" });
   $("#cp").onclick = async () => { try { await navigator.clipboard.writeText(url); $("#ok").textContent = "Link copied."; } catch (e) { $("#u").select(); $("#ok").textContent = "Press Ctrl+C to copy."; } };
 }
 async function account() {
@@ -311,7 +313,7 @@ async function fresh() { reset(); go("/", true); }
 const ROUTES = [[/^\/$/, landing, 1], [/^\/lp\/([abc])$/, landing, 1], [/^\/demo\/([a-z-]+)$/, demo, 1], [/^\/signup$/, signup], [/^\/login$/, login, 1], [/^\/auth\/([\w-]+)$/, auth, 1], [/^\/onboarding$/, onboarding], [/^\/scan$/, scan], [/^\/result$/, result], [/^\/lesson\/(\w+)$/, lesson], [/^\/check\/(\w+)$/, check], [/^\/study$/, study], [/^\/map$/, map], [/^\/plan$/, plan], [/^\/review$/, review], [/^\/tests$/, tests], [/^\/tests\/run$/, testRun], [/^\/tests\/([\w-]+)$/, testResult], [/^\/plans$/, plans], [/^\/checkout\/(\w+)$/, checkout], [/^\/share$/, share], [/^\/account$/, account], [/^\/p\/([\w-]+)$/, parent, 1], [/^\/outbox$/, outbox, 1], [/^\/fresh$/, fresh, 1]];
 async function route() {
   if (leave) { leave(); leave = null; }
-  const p = location.pathname; document.title = "AceBlix: SAT Math";
+  const p = here(); document.title = "AceBlix: SAT Math";
   for (const [re, fn, free] of ROUTES) {
     const m = re.exec(p); if (!m) continue; if (!free && !token) return go("/", true);
     try { await fn(...m.slice(1)); if (!location.hash) window.scrollTo(0, 0); } catch (e) {
@@ -322,7 +324,7 @@ async function route() {
   }
   shell('<div class="stack"><h1>Page not found</h1><p>The link may be old or mistyped.</p><div class="row"><a class="btn" href="/">Go to the home page</a></div></div>', { nav: false, w: "slim" });
 }
-function go(u, replace) { history[replace ? "replaceState" : "pushState"](null, "", u); return route(); }
-document.addEventListener("click", (e) => { const a = e.target.closest("a[href]"); if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return; const u = new URL(a.href, location.href); if (u.origin !== location.origin || a.getAttribute("href").startsWith("#") || ["/admin", "/links"].includes(u.pathname)) return; e.preventDefault(); if (u.pathname === "/" && u.pathname === location.pathname) return window.scrollTo(0, 0); go(u.pathname + u.search); });
+function go(u, replace) { history[replace ? "replaceState" : "pushState"](null, "", BASE + u); return route(); }
+document.addEventListener("click", (e) => { const a = e.target.closest("a[href]"); if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return; const u = new URL(a.href, location.href), p = here(u.pathname); if (u.origin !== location.origin || a.getAttribute("href").startsWith("#") || ["/admin", "/links"].includes(p)) return; e.preventDefault(); if (p === "/" && p === here()) return window.scrollTo(0, 0); go(p + u.search); });
 window.addEventListener("popstate", () => { if (!location.hash) route(); });
 route();
