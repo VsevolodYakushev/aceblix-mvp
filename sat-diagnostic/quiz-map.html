@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Квиз-воронка диагностики SAT</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Russo+One&display=swap">
+<style>
+/* Tokens and components follow index.html. Quoted screen texts are checked by tools/test-quiz-map.js */
+:root{color-scheme:light;--ink:#111;--muted:#5f6673;--line:#e5e5e5;--sunken:#f3f3f4;--brand:#7c3aed;--deep:#5b21b6;--soft:#f3f0ff;--edge:#c4b5fd;--grid:#1111110e;--bad:#b42318;--ok:#15803d}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.5 Geist,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}
+h1,h2{font-family:"Russo One",Geist,sans-serif;font-weight:400;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(32px,4.6vw,52px)}h2{font-size:clamp(26px,3.4vw,38px)}h3{font-size:21px;line-height:1.25;font-weight:650}
+.w{max-width:1180px;margin:auto;padding-inline:20px}
+section{padding-block:clamp(40px,5vw,68px)}
+.grid{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:32px 32px}
+.sunk{background:var(--sunken)}
+.lead{color:var(--muted);font-size:18px;max-width:42rem;margin-top:14px}
+.small{font-size:14px;color:var(--muted)}
+q{quotes:none;font-weight:550}
+a:focus-visible,button:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+/* route */
+.route{margin-top:34px;display:grid;gap:22px}
+.route h3{display:flex;gap:4px 12px;align-items:baseline;flex-wrap:wrap}.route h3 span{font-weight:400;font-size:15px;color:var(--muted)}
+.lane{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));margin-top:10px;border:1px solid var(--ink);background:#fff}
+.lane>*{padding:12px 10px;min-height:84px;border-left:1px solid var(--line);font-size:15px;line-height:1.25;text-decoration:none;color:inherit}
+.lane>:first-child{border-left:0}
+.lane b{display:block;font:400 21px/1 "Russo One",sans-serif;margin-bottom:8px;color:var(--brand)}
+.lane a:hover{background:var(--soft)}.lane .off{background:repeating-linear-gradient(135deg,#fff 0 7px,var(--sunken) 7px 14px);color:var(--muted)}
+.lane .key{background:var(--ink);color:#fff}.lane .key b{color:var(--edge)}.lane a.key:hover{background:var(--deep)}
+/* scenarios */
+.pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:26px}
+.pick button{font:inherit;color:inherit;text-align:left;background:#fff;border:1px solid var(--line);padding:12px 16px;min-height:64px;cursor:pointer}
+.pick button:hover{border-color:var(--ink)}.pick button[aria-pressed=true]{border-color:var(--brand);background:var(--soft);box-shadow:inset 0 0 0 1px var(--brand)}
+.pick b{display:block;font-weight:650}.pick span{font-size:14px;color:var(--muted)}
+.sc{background:#fff;border:1px solid var(--ink);margin-top:16px;padding:clamp(16px,2.4vw,28px)}
+.sc ol{margin-top:14px}.sc li{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,1.5fr);gap:4px 22px;padding:12px 0;border-top:1px solid var(--line)}
+.sc li>b{font-weight:650}.sc li.hd{font-size:14px;color:var(--muted);border:0;padding-bottom:6px}
+.end{background:var(--ink);color:#fff;padding:14px 16px;margin-top:8px}.end.stop{background:var(--bad)}
+/* screens */
+.scr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:22px clamp(24px,4vw,56px);padding-block:36px;border-top:1px solid var(--ink);align-items:start}
+.scr:first-of-type{margin-top:30px}
+.mock{border:1px solid var(--line);background:#fff;padding:clamp(16px,2vw,24px);box-shadow:8px 8px 0 var(--soft)}
+.mock h4{font:400 24px/1.15 "Russo One",sans-serif}.mock h4+h4{margin-top:8px}.mock h4 small{font:400 14px/1.4 Geist,sans-serif;color:var(--muted);display:block}
+.mock .ld{color:var(--muted);margin-top:10px}.mock ul{display:grid;gap:7px;margin-top:16px}.mock li{border:1px solid var(--line);padding:9px 14px;font-weight:500}
+.mock .btn{margin-top:14px;background:var(--ink);color:#fff;padding:11px 14px;font-weight:650}
+.mock .lb{font-weight:600;margin-top:16px}.mock .lb+ul{margin-top:8px}
+.what{display:flex;gap:12px;align-items:center}.what b{flex:none;width:42px;height:42px;display:grid;place-items:center;background:var(--brand);color:#fff;font:400 20px/1 "Russo One",sans-serif}
+.who{margin-top:8px;color:var(--muted)}
+.br{margin-top:14px}.br li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:2px 18px;padding:11px 0;border-top:1px solid var(--line)}
+.br li>:first-child{font-weight:600}.br .stop>:first-child{color:var(--bad)}
+/* questions */
+.qs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:28px}
+.qs article{background:#fff;border:1px solid var(--line);padding:20px}.qs .t{font-weight:600;font-size:17px;margin:4px 0 12px}
+.qs li{border:1px solid var(--line);padding:7px 12px;margin-top:6px;display:flex;justify-content:space-between;gap:10px}.qs li.ok{border-color:var(--ok);box-shadow:inset 0 0 0 1px var(--ok)}.qs li.ok span+span{color:var(--ok);font-size:14px;white-space:nowrap}
+.qs .ex{background:var(--soft);padding:11px 13px;margin-top:12px}
+.qs .sum{background:var(--ink);color:#fff;border-color:var(--ink)}.qs .sum p+p{margin-top:10px}
+/* issues */
+.fix{margin-top:22px}.fix li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:4px 28px;padding:16px 0;border-top:1px solid var(--ink)}.fix b{font-weight:650;font-size:18px;line-height:1.3}
+@media(max-width:900px){.lane{grid-template-columns:repeat(3,minmax(0,1fr))}.lane>*{border-left:0;border-top:1px solid var(--line);min-height:74px}.lane>:nth-child(-n+3){border-top:0}.lane>:not(:nth-child(3n+1)){border-left:1px solid var(--line)}.scr,.qs{grid-template-columns:minmax(0,1fr)}.pick{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.lane>*{font-size:14px;padding:10px 8px}.pick,.sc li,.br li,.fix li{grid-template-columns:minmax(0,1fr)}.sc li.hd{display:none}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<section class="grid"><div class="w">
+  <h1>Квиз-воронка: вопросы, ответы и сценарии</h1>
+  <p class="lead">Путь от кнопки «Book the diagnostic» до оплаты $100. Родитель проходит 8 экранов, ученик 9: только он решает пять вопросов SAT. Нажмите на экран, чтобы перейти к его описанию.</p>
+  <div class="route" id="route"></div>
+</div></section>
+
+<section class="sunk"><div class="w">
+  <h2>Шесть сценариев от начала до конца</h2>
+  <p class="lead">Выберите человека и посмотрите, что он отвечает и что видит. Люди выдуманы, тексты экранов взяты из черновика. Если не сказано иное, посетитель зашёл 17 декабря 2026 года.</p>
+  <div class="pick" id="pick" role="group" aria-label="Сценарии"></div>
+  <div class="sc" id="sc" aria-live="polite"></div>
+</div></section>
+
+<section><div class="w">
+  <h2>Каждый экран и каждый ответ</h2>
+  <p class="lead">Слева то, что видит человек. Справа то, что происходит после каждого ответа. Номера даны по пути ученика: у родителя нет экрана 5, и дальше номера на один меньше.</p>
+  <div id="scr"></div>
+</div></section>
+
+<section class="sunk" id="sat"><div class="w">
+  <h2>Пять вопросов SAT для ученика</h2>
+  <p class="lead">Три по Math и два по Reading and Writing. В каждом есть ответ «I don't know», разбор появляется сразу. Преподаватель эти вопросы ещё не проверял.</p>
+  <div class="qs" id="qs"></div>
+</div></section>
+
+<section><div class="w">
+  <h2>Что поправить до запуска</h2>
+  <p class="lead">Это нашлось, когда сценарии сверялись с работающим квизом. В самом квизе пока ничего не менялось.</p>
+  <ul class="fix" id="fix"></ul>
+</div></section>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+/* {text} is a quote from the quiz, word for word */
+const t=s=>s.replace(/\{(.+?)\}/g,'<q lang="en">$1</q>'), e=s=>`<span lang="en" data-e>${s}</span>`;
+
+const STEPS=[['who','Кто и возраст'],['col','Вуз мечты'],['now','Балл сейчас'],['date','Дата SAT'],['quiz','5 вопросов SAT'],['plan','План'],['slot','Преподаватель и время'],['pay','Оплата'],['done','Что дальше']];
+const lane=(name,sub,skip)=>{let n=0;return`<div><h3>${name} <span>${sub}</span></h3><div class="lane">${STEPS.map(([k,l])=>k===skip?`<div class="off"><b>–</b>${l}: нет</div>`:`<a href="#${k}"${k==='pay'?' class="key"':''}><b>${++n}</b>${l}</a>`).join('')}</div></div>`};
+$('#route').innerHTML=lane('Родитель','8 экранов, платит сам','quiz')+lane('Ученик','9 экранов; если ему 13–17 лет, платит родитель');
+
+/* name, hint, rows [screen, answer, what is shown], ending, stop? */
+const SC=[
+['Родитель подростка','Основной путь, платит сразу',[
+['Кто и возраст',"{I'm a parent}, {13–17}",'Дальше все тексты обращены к родителю.'],
+['Вуз мечты','University of Texas at Austin','{Middle range of enrolled students who sent SAT scores: about 1230–1490.}'],
+['Балл сейчас','{SAT or a full practice test}, 1150','Балл запомнили, он понадобится на экране «План».'],
+['Дата SAT','{March 6, 2027}','{14 days for the questions.} {Every gap, in order.} Ниже ближайшее время с преподавателем.'],
+['План','{Choose a start time}','{80 points} до нижней границы диапазона: 1230 − 1150.'],
+['Время','Friday, December 18, {4:00 PM}',"{Emily will be waiting for your teen on Friday, December 18 at 4:00 PM.}"],
+['Оплата','Ставит галочку, платит $100',"{I'm the student's parent or legal guardian.} Время держится 15 минут."]],
+'Запись сделана. Экран {This is where it begins}: дата звонка, срок для пяти блоков и день SAT.'],
+['Ученик 13–17 лет','Всё заполняет сам, платит родитель',[
+['Кто и возраст',"{I'm the student}, {13–17}",'{You can fill this in. A parent will need to pay and agree before the first call.}'],
+['Вуз мечты','{MIT}','{Middle range of enrolled students who sent SAT scores: about 1510–1580.}'],
+['Балл сейчас','{SAT or a full practice test}, 1150','Балл запомнили.'],
+['Дата SAT','{March 6, 2027}, затем {Hold this time}','{Your first call: Friday, December 18 at 4:00 PM} {Held for you for 15 minutes.}'],
+['5 вопросов','Четыре верных, один {I don\'t know}',"{4 of 5 correct. That's a sample, not a diagnosis: five questions can't show what to study. 263 can.}"],
+['План','{Meet the teacher}','{360 points} до нижней границы MIT: 1510 − 1150.'],
+['Время','{Hold this time}','Время уже выбрано, остаётся подтвердить.'],
+['Оплата','{See what happens next}','{Ask a parent to finish} {A parent pays and agrees to the calls. Your time is held for 24 hours.}']],
+'Запись ждёт родителя. Экран {Waiting for a parent}: {Once a parent pays and agrees, the call is confirmed.}'],
+['Ученик 18+, ничего не решил','Без вуза, балла и даты',[
+['Кто и возраст',"{I'm the student}, {18 or older}",'Родитель не нужен.'],
+['Вуз мечты','{Not sure yet}','Экран пропущен без ответа.'],
+['Балл сейчас',"{Haven't taken one}",'Поле для балла не появляется.'],
+['Дата SAT','{Not sure yet}',"{We'd suggest March 6: it leaves time to work on the gaps.}"],
+['5 вопросов','{Skip the quiz}','Сразу открывается план.'],
+['План','{Choose a start time}','Вместо диапазона вуза: {Set on the call}. Разрыв в баллах не показан.'],
+['Время','Friday, December 18, {4:00 PM}','{Emily will be waiting for you on Friday, December 18 at 4:00 PM.}'],
+['Оплата','Ставит галочку, платит $100','{I agree to the two calls and to how my answers are used.}']],
+'Запись сделана. Цель и балл преподаватель уточнит на первом звонке.'],
+['До SAT меньше двух недель','Посетитель зашёл 24 февраля 2027',[
+['Кто и возраст',"{I'm a parent}, {13–17}",'Обычное начало.'],
+['Вуз и балл','Любые ответы','Как в первом сценарии.'],
+['Дата SAT','{March 6, 2027}',"{There isn't enough time to use the results.} {We ask for at least two weeks after the first call.} Кнопка Continue не работает."],
+['Дата SAT','{Switch to May 1}','{14 days for the questions.} Можно идти дальше.'],
+['План и дальше','Как обычно','План строится до 1 мая.']],
+'На 6 марта не продаём, запись возможна на следующий SAT. Если человек не хочет менять дату, путь закончен.'],
+['Не успел оплатить','Прошло 15 минут',[
+['Оплата','Ничего не нажимает','{Your time is held for 15:00.} Таймер идёт до нуля.'],
+['Время','Возврат на этот экран','Бронь снята, время нужно выбрать снова. Ответы квиза сохранены.'],
+['Оплата','Выбирает время и платит','Новые 15 минут.']],
+'Человек не теряет ответы, но время выбирает заново. У ученика 13–17 лет этого таймера нет.'],
+['Ребёнок младше 13','Остановка на первом экране',[
+['Кто и возраст','{Under 13}',"{This diagnostic is for students 13 and older, so we can't continue.} Кнопка Continue не работает."]],
+'Дальше пройти нельзя ни родителю, ни ученику. Другого предложения сейчас нет.',1]];
+let cur=0;
+const drawSc=()=>{const s=SC[cur];$('#sc').innerHTML=`<h3>${s[0]}</h3><ol><li class="hd"><span>Экран</span><span>Что отвечает</span><span>Что видит</span></li>${s[2].map(r=>`<li><b>${r[0]}</b><span>${t(r[1])}</span><span>${t(r[2])}</span></li>`).join('')}</ol><p class="end${s[4]?' stop':''}"><b>Итог.</b> ${t(s[3])}</p>`;
+document.querySelectorAll('#pick button').forEach((b,i)=>b.setAttribute('aria-pressed',i===cur))};
+$('#pick').innerHTML=SC.map((s,i)=>`<button id="p${i}" data-i="${i}"><b>${s[0]}</b><span>${s[1]}</span></button>`).join('');
+$('#pick').onclick=ev=>{const b=ev.target.closest('button');if(b){cur=+b.dataset.i;drawSc()}};
+drawSc();
+
+/* screens: key, what for, who sees it, mock, branches [answer, result, stop?] */
+const ul=a=>`<ul>${a.map(x=>`<li>${e(x)}</li>`).join('')}</ul>`, two=(p,s)=>`<h4><small>Родителю</small>${e(p)}</h4><h4><small>Ученику</small>${e(s)}</h4>`, btn=x=>`<p class="btn">${e(x)}</p>`, ld=x=>`<p class="ld">${e(x)}</p>`, lb=x=>`<p class="lb">${e(x)}</p>`;
+const V=[
+['who','Кто проходит и сколько лет ученику','Видят оба. Роль подставлена заранее с рекламной страницы, её можно сменить.',
+`<h4>${e('Who is this for?')}</h4>`+ul(["I'm a parent","I'm the student"])+`<p class="lb">${e('How old is the student?')} <span class="small">/</span> ${e('How old are you?')}</p>`+ul(['Under 13','13–17','18 or older']),
+[["{I'm a parent}",'8 экранов, без вопросов SAT. Тексты про {your teen}.'],["{I'm the student}",'9 экранов, с пятью вопросами SAT.'],['{13–17}','Ученик предупреждён, что платит родитель. Родитель идёт дальше без пометки.'],['{18 or older}','Ученик платит сам.'],['{Under 13}','Стоп: диагностика с 13 лет.',1]]],
+['col','Вуз мечты: ставим цель по баллу','Видят оба. Можно выбрать до трёх вузов или ни одного.',
+two("What's your teen's dream college?","What's your dream college?")+ld('Pick up to three. You can change them later.')+ul(['MIT','Stanford','Harvard','Yale','Princeton','Columbia'])+lb('Or type any college'),
+[['Вуз с данными, например MIT','Диапазон баллов: {about 1510–1580} и пометка {This is not a cutoff.}'],['Caltech, University of Washington','{No SAT range in the federal data. The teacher will help set a goal.}'],['UC Berkeley, UCLA и ещё четыре UC','{Does not consider SAT scores for admission.}'],['Вуза нет в списке',"{We don't have a score range for this college yet. The teacher will help set a goal.}"],['{Not sure yet}','Идём дальше, в плане будет {Set on the call}.'],['Выбрано несколько','Цель берём по вузу с самой высокой нижней границей.']]],
+['now','Текущий балл','Видят оба. Балл вводить необязательно.',
+two('Where is your teen now?','Where are you now?')+ul(['SAT or a full practice test','PSAT',"Haven't taken one"])+lb('Total score'),
+[['SAT и балл','В плане покажем, сколько баллов до цели. Принимаем от 400 до 1600.'],['PSAT и балл','От 320 до 1520. Разрыв до цели не считаем: шкала другая.'],['Поле пустое','Идём дальше, разрыва в плане нет.'],['Ошибка в балле, например 1105','{Enter a score from 400 to 1600, ending in 0, or leave it empty.}'],["{Haven't taken one}",'Поле балла не показываем.']]],
+['date','Дата SAT решает, сколько дней на 263 вопроса','Видят оба. Дни считаем от первого свободного времени преподавателя.',
+`<h4>${e('When is the SAT?')}</h4>`+ul(['March 6, 2027','May 1, 2027','June 5, 2027','August 28, 2027','Not sure yet'])+lb('Next open time with a teacher')+btn('Hold this time'),
+[['56 дней и больше','{14 days for the questions.} {Every gap, in order.}'],['От 28 до 55 дней','{7 days for the questions.} {The topics that carry the most points come first.}'],['От 14 до 27 дней','{5 days for the questions.} {Three to five topics. The rest waits until after the test.}'],['Меньше 14 дней','На эту дату не продаём, предлагаем следующий SAT.',1],['{Not sure yet}','Предлагаем ближайшую дату, до которой есть 56 дней.'],['{Hold this time}','Ближайшее время сразу закреплено, на экране с преподавателем его останется подтвердить.']]],
+['quiz','Пять вопросов SAT: попробовать формат','Видит только ученик.',
+`<h4>${e('Try 5 questions')}</h4>`+ld('Question 1 of 5. Math.')+ul(['160','240','400','640',"I don't know"])+`<p class="ld">${e('Skip the quiz')}</p>`,
+[['Верный ответ','Зелёная рамка и разбор.'],['Неверный ответ','Отмечены оба: {Your answer} и {Correct}, ниже разбор.'],["{I don't know}",'Показан верный ответ и разбор. В итоге не засчитан.'],['{Skip the quiz}','Сразу открывается план.'],['После пятого','Число верных и честная оговорка: пять вопросов ничего не доказывают. На план ответы не влияют.']]],
+['plan','План: цель, дата, срок и цена','Видят оба. Здесь в квизе впервые появляется $100.',
+two("Your teen's plan",'Your plan')+ul(['Onboarding call','5 blocks','Results call','Report and plan'])+ld('$100, one payment. Full refund before the onboarding call starts.')+btn('Choose a start time'),
+[['Есть вуз и балл SAT ниже цели','{80 points} {to reach the lower end of that range from 1150.}'],['Балл уже в диапазоне или выше','Родителю: {Your teen is already at or above the lower end of that range.}'],['Нет вуза или балла SAT','Строки о разрыве нет.'],['Время уже закреплено','Кнопка меняется на {Meet the teacher}.']]],
+['slot','Преподаватель и время первого звонка','Видят оба. Преподаватель и календарь пока ненастоящие.',
+`<h4>${e('Meet the teacher')}</h4>`+lb('Emily Carter')+ld('SAT teacher, Math and Reading & Writing')+`<p class="lb">${e('7 spots left this week.')}</p>`+ul(['4:00 PM','5:15 PM'])+btn('Hold this time'),
+[['Выбрано время','{Emily will be waiting for you}, день и час. Просьба перенести заранее, если не получается.'],['Время слишком близко к SAT','{This time is less than two weeks before the test. Pick an earlier time or a later SAT.}',1],['Из-за времени дней стало меньше','Показываем новый срок для вопросов до оплаты.'],['На неделе нет мест','{This week is full.} Ниже время на следующей неделе.']]],
+['pay','Оплата $100','Видят оба, экраны разные. Карту черновик не спрашивает.',
+`<h4><small>Родителю и ученику 18+</small>${e('Review and pay')}</h4><h4><small>Ученику 13–17</small>${e('Ask a parent to finish')}</h4>`+ld('Two calls with a teacher, 263 questions, the report and the plan')+ld('$100, one payment, nothing renews')+btn('Try the $100 checkout'),
+[['Родитель подростка','Подтверждает, что он родитель или опекун, и платит.'],['Ученик 18+','Соглашается на звонки и платит сам.'],['Ученик 13–17','Оплаты нет. На живой странице здесь будет личная ссылка для родителя, время держим 24 часа.'],['Нет галочки','Кнопка оплаты не работает.'],['Прошло 15 минут','Бронь снята, возврат к выбору времени.']]],
+['done','Что дальше','Видят оба.',
+`<h4><small>После оплаты</small>${e('This is where it begins')}</h4><h4><small>Ученику 13–17</small>${e('Waiting for a parent')}</h4>`+ul(['December 18','By January 1','March 6']),
+[['Первая дата','{Onboarding call with the teacher. Have a pencil, paper and a calculator ready.}'],['Вторая дата','{Five blocks finished. The results call comes next.}'],['Третья дата','День SAT.']]]];
+$('#scr').innerHTML=V.map(([k,h,who,m,b],i)=>`<article class="scr" id="${k}"><div class="mock">${m}</div><div><h3 class="what"><b>${i+1}</b><span>${h}</span></h3><p class="who">${who}</p><ul class="br">${b.map(x=>`<li${x[2]?' class="stop"':''}><span>${t(x[0])}</span><span>${t(x[1])}</span></li>`).join('')}</ul></div></article>`).join('');
+
+const QS=[
+['Math','A phone plan costs $20 a month plus $0.05 per text. One month the bill was $32. How many texts were sent?',['160','240','400','640'],1,'Take off the $20 first: $12 is left for texts, and 12 ÷ 0.05 = 240. Choosing 640 means the $20 was still in there.'],
+['Math','What is the greater solution of x² − 5x + 6 = 0?',['−2','2','3','6'],2,'It factors as (x − 2)(x − 3) = 0, so x is 2 or 3. A negative answer usually means a lost sign.'],
+['Math','A price is cut by 20%, then the new price is raised by 20%. How does the final price compare with the original?',['It is the same','It is 4% lower','It is 4% higher','It is 2% lower'],1,'0.8 × 1.2 = 0.96. The raise is 20% of a smaller number.'],
+['Reading and Writing','The city planted 400 trees along its busiest streets. ______ only about half survived the first summer, because no one was assigned to water them. Which transition fits best?',['For example,','However,','Similarly,','Therefore,'],1,'The second sentence goes against what you would expect from the first, so you need a contrast.'],
+['Reading and Writing','The sculptor works in three ______ glass, copper, and wool. Which choice is correct?',['materials;','materials:','materials','materials, and'],1,'A complete sentence comes before the list, so a colon introduces it.']];
+$('#qs').innerHTML=QS.map((q,i)=>`<article><p class="small">Вопрос ${i+1} из 5, ${q[0]}</p><p class="t">${e(q[1])}</p><ul>${q[2].map((o,k)=>`<li${k===q[3]?' class="ok"':''}>${e(o)}${k===q[3]?'<span>Верно</span>':''}</li>`).join('')}</ul><p class="ex">${e(q[4])}</p></article>`).join('')+`<article class="sum"><h3>Итог квиза</h3><p>${t("{4 of 5 correct. That's a sample, not a diagnosis: five questions can't show what to study. 263 can.}")}</p><p>Меняется только число верных. Отдельных текстов для 0 или 5 верных нет.</p></article>`;
+
+$('#fix').innerHTML=[
+['Родитель ученика 18+ соглашается за чужие ответы',`Он видит текст для ученика: ${t('{I agree to the two calls and to how my answers are used.}')} Нужна своя формулировка, а согласие на звонки должен дать сам ученик.`],
+['Вопрос о регистрации на SAT никто не увидит','В квизе есть проверка «регистрация закрыта, вы уже записаны?» и напоминание о поздней регистрации. Но к этому дню до экзамена остаётся меньше 14 дней, и квиз останавливает человека раньше.'],
+['Бронь на экране даты не истекает честно','Обещаны 15 минут, но счётчика там нет, а на экране оплаты отсчёт может начаться заново. Либо показать таймер, либо убрать обещание.'],
+['Два тупика без выхода','Младше 13 лет и отказ менять дату SAT. Можно предложить бесплатный материал или письмо о следующей дате.'],
+['Нет листа ожидания','Если мест нет на обе недели вперёд, экран времени будет пустым. В описании воронки лист ожидания есть, в квизе его нет.'],
+['Заменить ненастоящее','Преподаватель, календарь, оплата и ссылка для родителя. Пять вопросов SAT должен проверить преподаватель.']].map(x=>`<li><b>${x[0]}</b><span>${x[1]}</span></li>`).join('');
+window.__q={SC,show:i=>{cur=i;drawSc()}};
+}
+</script>
+</body>
+</html>

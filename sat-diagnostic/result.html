@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Student diagnostic result</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Russo+One&display=swap">
+<style>
+/* Tokens and components follow index.html, which copied them from aceblix.com (2026-12-17) */
+:root{color-scheme:light;--ink:#111;--muted:#5f6673;--line:#e5e5e5;--sunken:#f3f3f4;--brand:#7c3aed;--soft:#f3f0ff;--edge:#c4b5fd;--gap:#b8b8b0;--grid:#1111110e;--bad:#b42318;--red:#e5322d;--redbg:#ffcbc6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.5 Geist,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4,p,ul,ol,dl,dd{margin:0;padding:0}
+ul,ol{list-style:none}
+button,input{font:inherit;color:inherit}
+h1,h2{font-family:"Russo One",Geist,sans-serif;font-weight:400;line-height:1.08;letter-spacing:-.01em;text-wrap:balance}
+h1{font-size:clamp(32px,4.2vw,52px)}
+h2{font-size:clamp(27px,3.4vw,40px)}
+h3{font-size:20px;line-height:1.25;letter-spacing:-.02em;font-weight:650}
+:focus-visible{outline:3px solid var(--edge);outline-offset:2px}
+[hidden]{display:none!important}
+.w{max-width:1200px;margin:auto;padding-inline:20px}
+.grid{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:32px 32px}
+section{padding-block:clamp(40px,5.5vw,76px)}
+.sunk{background:var(--sunken)}
+.lead{color:var(--muted);font-size:clamp(17px,1.6vw,20px);max-width:40rem;margin-top:14px}
+.small{font-size:14px;color:var(--muted)}
+.panel{background:#fff;border:1px solid var(--line);padding:clamp(18px,2.2vw,28px)}
+.panel.v{background:var(--soft);border-color:var(--edge)}
+.draft{background:var(--soft);border-bottom:1px solid var(--edge);font-size:14px;padding-block:10px}
+.draft .w{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap}
+.seg{display:inline-flex;border:1px solid var(--ink);margin-left:auto}
+.seg button{border:0;background:#fff;min-height:44px;padding:0 14px;cursor:pointer;font-weight:500}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+header{border-bottom:1px solid var(--line)}
+header .w{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:68px}
+.logo{display:flex;align-items:center;gap:8px;font-size:19px;font-weight:700;letter-spacing:-.03em}.logo b{color:var(--brand)}.logo svg{width:30px;height:30px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,4vw,60px);align-items:center}
+.sum{margin-top:26px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);background:#fff}
+.sum div{padding:14px 16px;border-left:1px solid var(--line)}.sum div:first-child{border:0}
+.sum b{display:block;font-family:"Russo One";font-weight:400;font-size:clamp(24px,3.2vw,34px);line-height:1.15}.sum span{font-size:14px;color:var(--muted)}
+.big{font-family:"Russo One";font-size:clamp(44px,5.6vw,72px);line-height:1;color:var(--brand)}
+.path{height:44px;background:#ececef;margin:22px 0 8px;display:flex}.path i{background:var(--ink)}.path i+i{background:repeating-linear-gradient(135deg,var(--brand) 0 8px,#a78bfa 8px 16px)}
+.ends{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--muted)}.ends b{color:var(--ink)}
+.goal{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.halves{display:grid;grid-template-columns:1fr 1fr;gap:28px clamp(28px,5vw,72px);margin-top:32px}
+.dom{margin-top:22px}.dom h4{font-size:15px;font-weight:650;padding-bottom:6px;border-bottom:1px solid var(--ink)}
+.dom li{display:grid;grid-template-columns:minmax(0,1fr) 188px 62px;gap:12px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.3}
+.dom li.f>span:first-child{font-weight:650}.dom li>span:last-child{text-align:right;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}.dom li.f>span:last-child{color:var(--bad);font-weight:600}
+.cells{display:flex;flex-wrap:wrap;gap:2px}.cells i,.legend i{width:9.5px;height:13px;background:#c4b5fd}.cells i.g,.legend i.g{background:var(--gap)}.cells i.r,.legend i.r{background:var(--redbg);border:2px solid var(--red)}
+.legend{display:flex;gap:8px 20px;flex-wrap:wrap;margin-top:18px;font-size:14px}.legend i{display:inline-block;margin-right:7px;vertical-align:-1px}
+.lists{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px}.lists b{display:block;font-family:"Russo One";font-weight:400;font-size:48px;line-height:1}.lists p{color:var(--muted);margin-top:6px}.lists .a{border:2px solid var(--red)}.lists .a b{color:var(--bad)}
+.topics{margin-top:28px;display:grid;gap:8px}
+details{border:1px solid var(--line);background:#fff;padding:0 20px}details[open]{border-color:var(--ink)}
+summary{cursor:pointer;min-height:62px;padding-block:10px;display:grid;grid-template-columns:minmax(0,1fr) 110px 70px 20px;align-items:center;gap:14px;list-style:none;font-size:18px;font-weight:600}
+summary::-webkit-details-marker{display:none}summary::after{content:"+";font-size:25px;font-weight:300;color:var(--muted);text-align:right}details[open] summary::after{content:"–"}
+summary span{font-size:15px;font-weight:500;color:var(--bad);white-space:nowrap}.plus{color:var(--brand);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.ev{border-top:1px solid var(--line);padding:18px 0 20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:16px 40px}
+.ev .q{font-size:18px;font-weight:500}.ev .small{margin-bottom:6px}
+dl div{display:grid;grid-template-columns:130px minmax(0,1fr);gap:14px;padding:8px 0;border-top:1px solid var(--line)}dl div:first-child{border:0;padding-top:0}dt{font-weight:650}
+.wrong{color:var(--bad);font-weight:600}
+.weeks{margin-top:28px;border-top:2px solid var(--ink)}
+.weeks label{display:grid;grid-template-columns:26px 130px minmax(0,1fr) 76px;gap:6px 18px;align-items:start;padding:16px 0;border-bottom:1px solid #d5d5da;cursor:pointer}
+.weeks input{width:24px;height:24px;margin:1px 0 0;accent-color:var(--brand)}.weeks b{font-weight:650;font-size:18px;line-height:1.35}.weeks .d{color:var(--muted);padding-top:2px}.weeks .do{display:block;color:var(--muted);margin-top:2px}.weeks .plus{font-size:18px}
+.weeks input:checked~*{opacity:.55}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.panel p+p{margin-top:10px}.panel h3+*{margin-top:12px}
+.btn{display:inline-flex;align-items:center;background:var(--ink);color:#fff;border:1px solid var(--ink);min-height:54px;padding:0 20px;font:700 17px/1.1 "JetBrains Mono",ui-monospace,monospace;cursor:pointer;margin-top:18px}.btn:hover{background:var(--brand);border-color:var(--brand)}
+.next li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;padding:11px 0;border-top:1px solid var(--edge)}.next li:first-child{border:0}.next b{font-weight:650}
+pre{white-space:pre-wrap;font:14px/1.5 Geist,system-ui,sans-serif;background:var(--sunken);padding:14px;max-height:250px;overflow:auto;margin:12px 0 0}
+footer{border-top:1px solid var(--line);padding-block:26px}footer p{max-width:52rem}
+.why{display:grid;gap:22px;margin-top:30px}.why li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:6px 40px;align-items:center}.why h3 b{font-family:"Russo One";font-weight:400;font-size:34px;margin-right:10px}.why .b{display:block;height:34px;background:#ececef}.why .b i{display:block;height:100%;background:var(--ink)}.why li:first-child .b i{background:var(--brand)}.why p{color:var(--muted)}.why .fx{grid-column:2}.why .wh{grid-column:1}
+summary small{display:block;font-size:14px;font-weight:400;color:var(--muted);line-height:1.35;margin-top:2px}.mis strong{font-weight:650}.ev h4{font-size:15px;font-weight:650;margin:0 0 8px}.mis li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;padding:8px 0;border-top:1px solid var(--line)}.mis li:first-child{border:0;padding-top:0}.mis b{font-family:"Russo One";font-weight:400;font-size:22px;line-height:1.1;color:var(--bad)}.mis small{display:block;font-size:14px;color:var(--muted)}
+.how{counter-reset:h;margin-top:2px}.how li{counter-increment:h;padding:3px 0 3px 26px;position:relative}.how li::before{content:counter(h);position:absolute;left:0;font-weight:650;color:#5b21b6}
+.full{grid-column:1/-1}.try{background:var(--sunken);padding:18px}.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.opt{border:1px solid #c9c9d1;background:#fff;min-height:48px;padding:8px 14px;text-align:left;cursor:pointer;font-weight:500}.opt:hover:not(:disabled){border-color:var(--ink)}.opt:disabled{cursor:default}.opt[aria-pressed=true]{border-color:var(--brand);background:var(--soft);box-shadow:inset 0 0 0 1px var(--brand)}.opt.ok{border-color:#15803d;box-shadow:inset 0 0 0 1px #15803d}.opt.no{border-color:var(--bad);box-shadow:inset 0 0 0 1px var(--bad)}.try .r{margin-top:12px}
+.ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line)}.ways>div{padding:16px 18px;border-left:1px solid var(--line)}.ways>div:first-child{border:0}.ways p{color:var(--muted);font-size:15px}.ways .m{background:var(--soft)}
+.lnk{background:none;border:0;padding:10px 0;min-height:44px;text-decoration:underline;cursor:pointer;font-weight:600;color:#5b21b6;text-align:left}
+.later{margin-top:26px;border-top:1px solid var(--ink)}.later li{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr) minmax(0,1.1fr);gap:4px 28px;padding:13px 0;border-bottom:1px solid var(--line)}.later b{font-weight:650}.later small{display:block;font-size:14px;color:var(--muted);font-weight:400}
+.ink{background:var(--ink);color:#fff}.ink .lead{color:#d6d6db}.routes{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:16px;margin-top:32px}.routes .panel{color:var(--ink);display:flex;flex-direction:column;align-items:flex-start}.routes .pr{font-family:"Russo One";font-size:34px;line-height:1.1;margin:6px 0 10px}.routes li{padding:8px 0;border-top:1px solid var(--line)}.routes ul{width:100%;margin-bottom:auto}.routes .m{border:3px solid var(--brand)}.routes .btn{width:100%;justify-content:center}.routes .alt{background:#fff;color:var(--ink)}.routes .alt:hover{background:var(--soft);color:var(--ink);border-color:var(--ink)}
+.flow{max-width:800px;margin:auto;padding:30px 20px 90px}.prog{display:flex;gap:5px;margin:12px 0 28px}.prog i{flex:1;height:5px;background:var(--line)}.prog i.on{background:var(--brand)}.flow h1{font-size:clamp(28px,4vw,40px);outline:0}.flow .lead{margin-bottom:24px}
+.pick label,.agree{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:14px;align-items:center;min-height:52px;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer;font-weight:500}.pick{border-top:2px solid var(--ink)}.flow input[type=checkbox]{width:24px;height:24px;margin:0;accent-color:var(--brand)}.agree{border:0;grid-template-columns:26px minmax(0,1fr);margin-top:14px;font-weight:400}
+.days{grid-template-columns:repeat(4,minmax(0,1fr))}.note{border:1px solid var(--edge);background:var(--soft);padding:14px 16px;margin-top:18px}.note.bad{border-color:var(--red);background:#fff4f3}.nav{display:flex;gap:12px 22px;align-items:center;flex-wrap:wrap;margin-top:26px}.nav .btn{margin:0}.btn:disabled{background:#d8d8dc;border-color:#d8d8dc;color:#555;cursor:not-allowed}
+.sched li{display:grid;grid-template-columns:130px minmax(0,1fr);gap:14px;padding:12px 0;border-top:1px solid var(--line)}.sched{border-bottom:1px solid var(--line)}.offer{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 28px;align-items:center;margin-top:24px;border:3px solid var(--brand);padding:20px}.offer .big{font-size:clamp(44px,6vw,64px)}
+@media(max-width:900px){.why li,.routes,.ways,.later li{grid-template-columns:minmax(0,1fr)}.why .fx,.why .wh{grid-column:1}.ways>div{border-left:0;border-top:1px solid var(--line)}.routes ul{margin-bottom:0}}
+@media(max-width:600px){.opts:not(.days){grid-template-columns:minmax(0,1fr)}.days .opt{padding:8px 4px;text-align:center}.offer{grid-template-columns:minmax(0,1fr)}.sched li{grid-template-columns:104px minmax(0,1fr)}.flow .btn{width:100%;justify-content:center}}
+@media(max-width:900px){.hero,.halves,.lists,.two,.ev{grid-template-columns:minmax(0,1fr)}.halves{gap:36px}}
+@media(max-width:600px){.seg{margin:0;width:100%}.seg button{flex:1;padding:0 8px}.dom li{grid-template-columns:minmax(0,1fr) 62px;gap:4px 12px}.dom .cells{grid-row:2;grid-column:1/-1}.sum div{padding:12px 10px}
+details{padding:0 14px}summary{grid-template-columns:minmax(0,1fr) 46px 16px;gap:2px 10px}summary span:not(.plus){grid-row:2;grid-column:1}summary::after{grid-row:1;grid-column:3}
+dl div{grid-template-columns:minmax(0,1fr);gap:0}.weeks label{grid-template-columns:26px minmax(0,1fr) auto;gap:2px 14px}.weeks .d{grid-column:2}.weeks .t{grid-column:2/-1;grid-row:2}.weeks .plus{grid-column:3;grid-row:1}.next li{grid-template-columns:96px minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="draft"><div class="w"><span><b>Draft.</b> Example student, example teacher note.</span><div class="seg" role="group" aria-label="When the student opens the page"><button id="sBefore" aria-pressed="false">After question 263</button><button id="sAfter" aria-pressed="true">After the results call</button></div></div></div>
+<header><div class="w"><span class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#0e0e0e" d="M0 0h32v32H0z"/><path fill="#fff" d="M18.286 2.285 6.857 19.047H16l-2.286 10.667 11.43-16.762H16z"/></svg><span>Ace<b>Blix</b></span></span><span class="small" id="status"></span></div></header>
+
+<main id="rep">
+<section class="grid"><div class="w hero">
+  <div><h1 id="h"></h1><p class="lead" id="lead"></p>
+    <div class="sum"><div><b>263</b><span>questions answered</span></div><div><b id="nOk"></b><span>correct</span></div><div><b>30</b><span>skills checked</span></div></div></div>
+  <div class="panel"><p class="big">≈ <span id="pts"></span> points</p><p style="margin-top:8px">of the 450 between your 1150 and 1600 are in these 13 topics</p>
+    <div class="path" role="img" aria-label="Your last score is 1150. The 13 topics hold about 300 points more, on a scale from 400 to 1600."><i id="p1"></i><i id="p2"></i></div>
+    <p class="ends"><span>Your last SAT <b>1150</b></span><span>Top score <b>1600</b></span></p>
+    <p class="goal"><b>University of Texas at Austin is 80 points away.</b> The middle range of its students starts at 1230 and ends at 1490. It isn't a cutoff.</p>
+    <p class="small" style="margin-top:12px">Points are our estimate, not a predicted score. College range: IPEDS, fall 2023.</p></div>
+</div></section>
+
+<section class="sunk"><div class="w">
+  <h2 id="whyH"></h2>
+  <p class="lead">You missed 69 questions in your 13 topics. The wrong choice usually shows what happened.</p>
+  <ul class="why" id="why"></ul>
+</div></section>
+
+<section><div class="w">
+  <h2>All 30 skills, question by question</h2>
+  <p class="lead">A topic is on your fix list if you missed half of its questions or more.</p>
+  <div class="lists"><div class="panel a"><b id="n1"></b><h3>Fix</h3><p>Half or more missed. Your study time goes here.</p></div><div class="panel"><b id="n2"></b><h3>Practice later</h3><p>A few mistakes, but you have the idea. Come back after the fix list.</p></div><div class="panel v"><b id="n3"></b><h3>Leave alone</h3><p>One mistake at most. You already know these.</p></div></div>
+  <div class="halves" id="map"></div>
+  <p class="legend"><span><i></i>Correct</span><span><i class="r"></i>Missed, on the fix list</span><span><i class="g"></i>Missed, other skills</span></p>
+</div></section>
+
+<section class="sunk"><div class="w">
+  <h2>13 topics, 26 exact things to learn</h2>
+  <p class="lead">Open a topic to see your mistakes, one question solved step by step and a new one to try. The violet number is our estimate of the SAT points in that topic.</p>
+  <div class="topics" id="topics"></div>
+</div></section>
+
+<section><div class="w">
+  <h2>Eight skills for later</h2>
+  <p class="lead">You know the idea here. One tip for each is enough for now.</p>
+  <ul class="later" id="later"></ul>
+</div></section>
+
+<section class="sunk" data-after><div class="w">
+  <h2>Your plan to March 6</h2>
+  <p class="lead" id="planLead"></p>
+  <div class="weeks" id="weeks"></div>
+  <p style="margin-top:18px;max-width:46rem"><b>Each week:</b> learn the rule, redo the questions you missed, then do 10 new ones on each topic.</p>
+  <p style="margin-top:8px;max-width:46rem"><b>When is a topic done?</b> When you get 8 of 10 new questions right. If you don't, give it two more days before you move on.</p>
+  <p style="margin-top:8px;max-width:46rem"><b>Where to practice for free:</b> the <a href="https://satsuitequestionbank.collegeboard.org/">College Board question bank</a>, where you can filter by skill, and <a href="https://www.khanacademy.org/digital-sat">Khan Academy</a> for lessons.</p>
+</div></section>
+
+<section data-after><div class="w two">
+  <div class="panel v"><h3>From your teacher</h3>
+    <p>You made no mistakes on one-variable equations or on main ideas in a passage. And most of what you missed isn't carelessness. These are rules you haven't learned yet, so they can be learned one at a time.</p>
+    <p>Start with transitions. Cover the choices and say how the two sentences are connected, then look for the word that fits. In Math, read the last line of the question again before you answer. Four times you found x when the question asked for y.</p>
+    <p class="small">Teacher's name, after the call on January 9</p></div>
+  <div class="panel"><h3>Studying with a tutor? Give them this</h3><pre id="tutor" tabindex="0" aria-label="Summary for a tutor"></pre><button class="btn" id="copy">Copy the summary</button><p class="small" id="copied" role="status" style="margin-top:8px"></p></div>
+</div></section>
+
+<section data-before><div class="w two">
+  <div class="panel v"><h3>Next: your results call</h3><ul class="next"><li><b>When</b><span>Saturday, January 9, 10:00 AM, 30 minutes. A parent can join.</span></li><li><b>What we do</b><span>The teacher goes through your 13 topics and checks the ones with only five questions.</span></li><li><b>What you get</b><span>The final list, a week-by-week plan to March 6 and a summary for a tutor.</span></li></ul></div>
+  <div class="panel"><h3>Before the call</h3><p>Pick three topics above. Cover the answers and try each question again.</p><p>Note anything you still don't understand. Those are the first things to ask.</p></div>
+</div></section>
+
+<section class="ink" data-after id="next"><div class="w">
+  <h2>How do you want to fix them?</h2>
+  <p class="lead">The report works with all three. You can also mix them.</p>
+  <div class="routes">
+    <div class="panel"><h3>On your own</h3><p class="pr">Free</p><ul><li>All 13 topics</li><li>Official questions from College Board, lessons from Khan Academy</li><li>You keep the schedule yourself</li></ul><button class="btn alt" data-go="plan">Use the plan above</button></div>
+    <div class="panel m"><h3>With AceBlix lessons</h3><p class="pr">$100 until March 6</p><ul><li>Your nine Math topics, about <span id="mPts"></span> of the <span id="aPts"></span> points</li><li>Lessons and practice in the order of your report</li><li>One payment, no renewal</li><li>No Reading and Writing lessons. Those four topics stay on the free plan</li></ul><button class="btn" data-go="fix">Build my Math plan</button></div>
+    <div class="panel"><h3>With a tutor</h3><p class="pr">Their rate</p><ul><li>All 13 topics, with any tutor you like</li><li>Give them the summary, so you don't pay to find the gaps again</li><li>Best if you get stuck on the same topic twice</li></ul><button class="btn alt" data-go="tutor">Go to the summary</button></div>
+  </div>
+</div></section>
+</main>
+<main id="fixv" class="flow" hidden></main>
+<footer><div class="w"><p class="small">The diagnostic shows what to work on. It doesn't predict your next score, and we can't promise one. Your parent sees the topics and the plan, but not every answer.</p></div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s), sum=a=>a.reduce((x,y)=>x+y,0);
+/* Same example student and same point estimate as in index.html: keep the two in step */
+const MAP=[
+['Algebra',[['Linear equations, 1 variable',9,0],['Linear equations, 2 variables',9,5],['Linear functions',9,1],['Systems of linear equations',9,3],['Linear inequalities',9,7]]],
+['Advanced Math',[['Equivalent expressions',11,3],['Nonlinear equations',11,6],['Nonlinear systems',10,7],['Nonlinear functions',11,4]]],
+['Data analysis',[['Ratios, rates and units',5,1],['Percentages',5,4],['One-variable data',5,0],['Two-variable data',5,1],['Probability',5,3],['Inference and margin of error',5,3],['Evaluating claims',5,1]]],
+['Geometry and trig',[['Area and volume',5,1],['Lines, angles and triangles',5,0],['Right triangles and trig',5,3],['Circles',5,3]]],
+['Information and ideas',[['Central ideas and details',9,0],['Command of evidence',13,4],['Inferences',9,5]]],
+['Craft and structure',[['Words in context',14,2],['Text structure and purpose',10,3],['Cross-text connections',10,6]]],
+['Expression of ideas',[['Rhetorical synthesis',12,5],['Transitions',12,9]]],
+['English conventions',[['Boundaries',15,8],['Form, structure and sense',16,5]]]];
+const SAT98=[15,15,7,7,14,15,11,14], NOW=1150;
+const all=MAP.flatMap(d=>d[1]), gap=s=>s[2]/s[1]>=.5;
+const wt=f=>MAP.flatMap(([,s],d)=>s.map(x=>f(x)?x[2]/x[1]*SAT98[d]/s.length:0)), w=wt(gap);
+const PTS=Math.round((1600-NOW)*sum(w)/sum(wt(()=>true))/10)*10;
+const raw=w.map(x=>x/sum(w)*PTS/5), P=raw.map(Math.floor);
+raw.map((x,i)=>[x-P[i],i]).sort((a,b)=>b[0]-a[0]).slice(0,PTS/5-sum(P)).forEach(x=>P[x[1]]++);
+const pts=P.map(x=>x*5), fix=all.map((_,i)=>i).filter(i=>gap(all[i])).sort((a,b)=>w[b]-w[a]);
+
+/* one missed question per topic: question, answered, correct, what went wrong, what to do */
+const EV={
+1:['A line passes through (2, 5) and (6, 13). What is its y-intercept?','5','1','You took the y-value of the first point. The y-intercept is where x is 0.','Find the slope first, then put one point into y = mx + b.'],
+4:['Which values of x make −2x + 3 > 11 true?','x > −4','x < −4','You divided by −2 and kept the sign the same way round.','Flip the sign every time you multiply or divide by a negative. Then test one number.'],
+6:['What is the greater solution of x² − 2x − 15 = 0?','3','5','You factored it as (x + 5)(x − 3). The signs are the other way round.','Multiply the factors back before you read off the solutions.'],
+7:['If y = x², y = 2x + 3 and x > 0, what is y?','3','9','You found x = 3 and stopped. The question asks for y.','Underline what the question asks for. Put x back in to get y.'],
+10:['A jacket costs $60 after a 25% discount. What was the original price?','$75','$80','You added 25% to the sale price. The discount was 25% of the original price.','Ask “percent of what?” first. Here $60 is 75% of the original.'],
+13:['Of 40 students, 24 play a sport, and 6 of those 24 also play an instrument. If you pick a student who plays a sport, what is the probability that they play an instrument?','3/20','1/4','You divided by all 40 students. The pick is only from the 24 who play a sport.','Find the group you are picking from. Its size goes on the bottom.'],
+14:['In a random sample of city voters, 52% support a plan. The margin of error is 3 points. What can you conclude about all the voters?','More than half support it','Support is likely between 49% and 55%','You treated the sample result as exact. The range goes below 50%.','Add and subtract the margin, then pick the claim that fits the whole range.'],
+18:['The legs of a right triangle are 5 and 12. What is the sine of its smallest angle?','5/12','5/13','You used the two legs, which gives the tangent. Sine needs the hypotenuse.','Find the hypotenuse first. Sine is opposite over hypotenuse.'],
+19:['What is the radius of the circle (x − 3)² + (y + 2)² = 16?','16','4','You read off r² as the radius.','The number on the right is the radius squared. Take the square root.'],
+22:['After a library began opening on Sundays, it lent 30% more books. Weekday lending did not change. What follows from this?','Residents read more than before','The extra loans were made on weekends','Your answer may be true, but the text doesn’t say it.','Pick the choice you could prove with the text alone.'],
+25:['Text 1 says city trees cut summer energy bills. Text 2 says they do, but only when they shade south and west walls. How would the author of Text 2 respond to Text 1?','Reject the claim','Agree, but say that it depends on where the trees are','You noticed the “but” and missed that Text 2 agrees first.','Sum up each author in five words, then compare: agree, disagree or partly agree.'],
+27:['The first trial failed. ______ the team changed one setting and ran it again.','In contrast,','As a result,','You picked a contrast word, but the second sentence is an effect of the first.','Name the link before you look at the choices: cause, contrast, example or addition.'],
+28:['The museum reopened in ______ visitors lined up before dawn.','May,','May;','A comma can’t join two complete sentences on its own.','Check both sides. If each could be its own sentence, use a period or a semicolon.']};
+
+/* m: mistakes [what, how many, cause]; h: worked solution; own: practice alone; bank: filter name in the College Board bank; ask: for a tutor; q: a new question */
+const T={
+1:{m:[['Took the y-value of a point for the y-intercept',3,'R'],['Turned the slope upside down',2,'R']],h:['Slope: (13 − 5) ÷ (6 − 2) = 2.','Put in (2, 5): 5 = 2 · 2 + b.','So b = 1.'],own:'Find the slope and the intercept from two points, 10 times.',bank:'Linear equations in two variables',ask:'Show me on a graph where the intercept is and why it isn’t the first point.',q:['A line passes through (1, 4) and (3, 10). What is its y-intercept?',['1','3','4','10'],0,'The slope is 3, and 4 = 3 · 1 + b, so b = 1.']},
+4:{m:[['Kept the sign when dividing by a negative',5,'R'],['Read “at least” as “less than”',2,'Q']],h:['Subtract 3: −2x > 8.','Divide by −2 and flip the sign: x < −4.','Test x = −5: 10 + 3 = 13, and 13 > 11.'],own:'Solve 10 inequalities with a negative in front of x. Test one number in each.',bank:'Linear inequalities in one or two variables',ask:'Why does the sign flip? Show me with numbers, not with the rule.',q:['Which values of x make 5 − 4x ≤ 17 true?',['x ≤ −3','x ≥ −3','x ≥ 3','x ≤ 3'],1,'−4x ≤ 12. Divide by −4 and flip the sign: x ≥ −3.']},
+6:{m:[['Swapped the signs when factoring',4,'S'],['Gave the smaller solution, not the greater',2,'Q']],h:['Find two numbers with product −15 and sum −2: −5 and 3.','Factor: (x − 5)(x + 3) = 0.','The solutions are 5 and −3. The greater is 5.'],own:'Factor 10 quadratics and multiply each one back.',bank:'Nonlinear equations in one variable and systems of equations in two variables',ask:'When should I factor, and when is the quadratic formula faster?',q:['What is the greater solution of x² + 3x − 10 = 0?',['−5','2','5','10'],1,'It factors as (x + 5)(x − 2) = 0, so x is −5 or 2.']},
+7:{m:[['Found x and stopped when the question asked for y',4,'Q'],['Didn’t set the two equations equal',3,'R']],h:['Both equal y, so x² = 2x + 3.','x² − 2x − 3 = 0 gives x = 3 or −1. Take 3.','y = 3² = 9.'],own:'Solve 8 systems. Write “x = …, y = …” every time.',bank:'Nonlinear equations in one variable and systems of equations in two variables',ask:'How do I see from the graph how many solutions there are?',q:['If y = x², y = x + 6 and x > 0, what is y?',['3','6','9','15'],2,'x² = x + 6 gives x = 3, and y = 3² = 9.']},
+10:{m:[['Took the percent of the wrong number',3,'R'],['Added two percent changes instead of multiplying',1,'R']],h:['After 25% off, 75% of the price is left.','0.75 · price = 60.','60 ÷ 0.75 = 80.'],own:'Do 10 questions that ask for the price before a change.',bank:'Percentages',ask:'Give me three questions where the original number is missing.',q:['A price rose by 20% to $90. What was it before?',['$70','$72','$75','$108'],2,'$90 is 120% of the old price, and 90 ÷ 1.2 = 75.']},
+13:{m:[['Divided by everyone, not by the group',2,'R'],['Read the wrong row of a table',1,'S']],h:['The pick is from students who play a sport: 24.','Of those, 6 play an instrument.','6 ÷ 24 = 1/4.'],own:'Do 8 table questions. Circle the group you pick from first.',bank:'Probability and conditional probability',ask:'Which words in the question tell me that the group got smaller?',q:['Of 50 club members, 30 are seniors, and 12 of those seniors drive to school. If you pick a senior, what is the probability that they drive?',['6/25','2/5','3/5','5/12'],1,'You pick from 30 seniors, and 12 ÷ 30 = 2/5.']},
+14:{m:[['Took the sample result as exact',2,'R'],['Applied the result to people who weren’t sampled',1,'R']],h:['Subtract the margin: 52 − 3 = 49.','Add it: 52 + 3 = 55.','Pick the claim that covers the whole range.'],own:'Do 6 questions. Write down the range and who was sampled.',bank:'Inference from sample statistics and margin of error',ask:'What can I say about people outside the group that was sampled?',q:['A random sample of a school’s students sleeps 6.8 hours on average. The margin of error is 0.3 hours. What can you conclude?',['Every student sleeps 6.5 to 7.1 hours','The school’s average is likely between 6.5 and 7.1 hours','The school’s average is exactly 6.8 hours','Students at all schools average 6.8 hours'],1,'The range is about the average of the school that was sampled, not about each student or other schools.']},
+18:{m:[['Mixed up sine and tangent',2,'R'],['Used the other angle',1,'Q']],h:['Hypotenuse: √(25 + 144) = 13.','The smallest angle is opposite the shortest leg, 5.','Sine = opposite ÷ hypotenuse = 5/13.'],own:'Draw 8 triangles. Mark the angle, then name the three sides.',bank:'Right triangles and trigonometry',ask:'Why is the sine of one angle the cosine of the other?',q:['The legs of a right triangle are 8 and 15. What is the cosine of its smallest angle?',['8/17','8/15','15/17','17/15'],2,'The hypotenuse is 17. The leg next to the smallest angle is 15, so the cosine is 15/17.']},
+19:{m:[['Took r² for the radius',2,'R'],['Lost a minus sign in the center',1,'S']],h:['The form is (x − h)² + (y − k)² = r².','Here r² = 16.','r = √16 = 4.'],own:'Read the center and the radius from 10 equations.',bank:'Circles',ask:'How do I get this form when the equation is multiplied out?',q:['What is the center of the circle (x + 4)² + (y − 1)² = 9?',['(4, −1)','(−4, 1)','(4, 1)','(−4, −1)'],1,'x + 4 is x − (−4), so the center is (−4, 1).']},
+22:{m:[['Chose something the text doesn’t say',4,'R'],['Chose a claim that was too strong',1,'R']],h:['Total lending went up.','Weekdays stayed the same.','So the extra loans came on weekends.'],own:'Do 10 questions. Underline the words that prove your choice.',bank:'Inferences',ask:'For each choice I drop, make me say which word in it the text doesn’t support.',q:['A café stopped using paper cups in May. In June it sold as many drinks as in April, and its waste fell by half. What follows from this?',['Customers prefer reusable cups','The drop in waste didn’t come from selling fewer drinks','The café earned more in June','Other cafés will do the same'],1,'Sales were the same, so they can’t explain the drop. The text says nothing about the other three.']},
+25:{m:[['Saw the “but” and missed the agreement before it',4,'Q'],['Answered for the author of Text 1',2,'Q']],h:['Text 1: trees cut energy bills.','Text 2: yes, but only in some places.','So the author partly agrees.'],own:'Do 8 pairs. Write five words for each author before you look at the choices.',bank:'Cross-Text Connections',ask:'Let me sum up both authors aloud, and stop me when I add my own opinion.',q:['Text 1 says homework raises test scores. Text 2 says it does in high school, but not for younger children. How would the author of Text 2 respond to Text 1?',['Reject the claim for all ages','Agree for high school only','Agree for all ages','Say that test scores don’t matter'],1,'Text 2 accepts the claim for one group and limits it.']},
+27:{m:[['Chose a contrast word for a cause and its effect',5,'R'],['Mixed up “for example” and “in addition”',4,'R']],h:['Sentence 1: the trial failed.','Sentence 2: the team changed something because of it.','That is cause and effect: “As a result”.'],own:'Sort 20 transition words into four groups, then do 10 questions.',bank:'Transitions',ask:'Cover the choices and ask me to name the link between the sentences.',q:['The new bus line cut the trip downtown from an hour to twenty minutes. ______ more people now leave their cars at home.',['Nevertheless,','For example,','Consequently,','Similarly,'],2,'The second sentence is a result of the first.']},
+28:{m:[['Joined two sentences with a comma',5,'R'],['Put a semicolon before a list',3,'R']],h:['Before the blank: “The museum reopened in May” is a full sentence.','After it: “visitors lined up before dawn” is one too.','Two full sentences need a semicolon or a period.'],own:'Do 15 questions. Mark each side “full” or “not full” first.',bank:'Boundaries',ask:'Give me pairs where only one side is a full sentence.',q:['The recipe needs three ______ flour, water and salt.',['ingredients;','ingredients:','ingredients','ingredients,'],1,'A full sentence comes before a list, so use a colon.']}};
+/* the exact subtopic behind each mistake, in the order of T[i].m */
+const SUB={1:['The y-intercept from two points','Slope from two points'],4:['Dividing by a negative number','Turning “at least” and “at most” into signs'],6:['Factoring quadratics','Greater and smaller solutions'],7:['Finding y after x','Setting a line equal to a parabola'],10:['The price before a percent change','Two percent changes in a row'],13:['Conditional probability','Two-way tables'],14:['Margin of error','Who the result applies to'],18:['Sine, cosine and tangent','Opposite and adjacent sides'],19:['Radius from the equation','Center from the equation'],22:['What the text proves','Claims that are too strong'],25:['Partial agreement','Each author’s point of view'],27:['Cause and effect words','Example and addition words'],28:['Two full sentences','Colons before a list']};
+const subs=i=>SUB[i][0]+'; '+SUB[i][1][0].toLowerCase()+SUB[i][1].slice(1);
+const CAUSE={R:['You didn’t know the rule','The same wrong step came up again and again.','Learn one rule at a time, then do 10 questions on it the same day.'],Q:['You answered a different question','The work was right, but not for what was asked.','Underline what the question asks for. Read it again before you choose.'],S:['You made a slip','A sign or a row got mixed up.','Check with one number: put your answer back in.']};
+const LATER={3:['Found x when the question asked for x + y','Look at what is asked. Adding the two equations may give it at once.'],5:['Lost the middle term in (a + b)²','Write both brackets out and multiply.'],8:['Took the starting value for the growth rate','In y = a · bˣ, a is the start and b shows how it grows.'],21:['Chose a true fact that doesn’t support the claim','Say the claim in your own words first.'],23:['Chose the most common meaning of a word','Put your own word in the blank, then look for the closest choice.'],24:['Said what the text says, not why it is there','Start with a verb: explains, questions, compares.'],26:['Chose a true sentence that missed the goal','Read the goal first and skip the notes that don’t serve it.'],29:['Matched the verb to the nearest noun','Cross out the words between the subject and the verb.']};
+const track=(event,o={})=>{(window.dataLayer=window.dataLayer||[]).push({event,...o})};   // no answers, scores or names
+
+/* biggest topics first, one Math and one R&W a week, basics before what builds on them */
+const WEEKS=[['Jan 11–17',[27,4]],['Jan 18–24',[28,1]],['Jan 25–31',[25,6]],['Feb 1–7',[22,7]],['Feb 8–14',[18,19]],['Feb 15–21',[10,13,14]],
+['Feb 22–28',[],'Full practice test in Bluebook','Take it in one sitting. Then go over every mistake and practice the eight skills from your second list.'],
+['Mar 1–5',[],'A light week','Redo the questions you missed on the practice test. Nothing new on Friday.']];
+const low=s=>s.toLowerCase(), cap=s=>s[0].toUpperCase()+s.slice(1), names=a=>cap(a.map(i=>low(all[i][0])).join('; '));
+
+$('#nOk').textContent=sum(all.map(s=>s[1]-s[2]));$('#pts').textContent=PTS;
+$('#p1').style.width=(NOW-400)/12+'%';$('#p2').style.width=PTS/12+'%';
+const n3=all.filter(s=>s[2]<2).length;$('#n1').textContent=fix.length;$('#n3').textContent=n3;$('#n2').textContent=30-fix.length-n3;
+const dom=([n,s])=>`<div class="dom"><h4>${n}</h4><ul>${s.map(x=>`<li class="${gap(x)?'f':''}"><span>${x[0]}</span><span class="cells" aria-hidden="true">${Array.from({length:x[1]},(_,i)=>`<i${i>=x[1]-x[2]?` class="${gap(x)?'r':'g'}"`:''}></i>`).join('')}</span><span>${x[1]-x[2]} of ${x[1]}</span></li>`).join('')}</ul></div>`;
+$('#map').innerHTML=`<div><h3>Math</h3>${MAP.slice(0,4).map(dom).join('')}</div><div><h3>Reading and Writing</h3>${MAP.slice(4).map(dom).join('')}</div>`;
+$('#planLead').textContent=`Seven weeks and a few days. The first four weeks cover the topics that hold about ${sum(WEEKS.slice(0,4).flatMap(x=>x[1]).map(i=>pts[i]))} of the ${PTS} points.`;
+
+const cnt=k=>sum(fix.flatMap(i=>T[i].m).filter(x=>x[2]===k).map(x=>x[1])),tot=cnt('R')+cnt('Q')+cnt('S');
+$('#whyH').textContent=`${cnt('R')} of ${tot} mistakes come from a rule you can learn`;
+$('#why').innerHTML=Object.entries(CAUSE).map(([k,c])=>`<li><h3><b>${cnt(k)}</b>${c[0]}</h3><span class="b" aria-hidden="true"><i style="width:${cnt(k)/tot*100}%"></i></span><p class="wh">${c[1]}</p><p class="fx">${c[2]}</p></li>`).join('');
+$('#later').innerHTML=Object.entries(LATER).map(([i,x])=>`<li><b>${all[i][0]}<small>${all[i][2]} of ${all[i][1]} missed</small></b><span>${x[0]}</span><span>${x[1]}</span></li>`).join('');
+const math=WEEKS.flatMap(x=>x[1]).filter(i=>i<20);$('#mPts').textContent=sum(math.map(i=>pts[i]));$('#aPts').textContent=PTS;
+
+let done=[];try{done=JSON.parse(localStorage.getItem('ace-result-weeks'))||[]}catch{}
+$('#weeks').innerHTML=WEEKS.map(([d,t,n,x],k)=>`<label><input type="checkbox" id="wk${k}" ${done.includes(k)?'checked':''}><span class="d">${d}</span><span class="t"><b>${n||names(t)}</b><span class="do">${x||t.map(i=>subs(i)).join("; ")}</span></span><span class="plus">${t.length?'≈ '+sum(t.map(i=>pts[i])):''}</span></label>`).join('')
++'<p style="padding:16px 0"><b>Saturday, March 6: SAT.</b> Register by February 19.</p>';
+$('#weeks').addEventListener('change',()=>{try{localStorage.setItem('ace-result-weeks',JSON.stringify(WEEKS.map((_,k)=>k).filter(k=>$('#wk'+k).checked)))}catch{}});
+
+$('#tutor').textContent=`SAT diagnostic, 263 questions, all 30 skills. SAT date: March 6, 2027. Last score: 1150.\n\nTo fix (missed of asked):\n${fix.map(i=>`- ${all[i][0]}: ${all[i][2]} of ${all[i][1]}. ${T[i].m.map((x,k)=>SUB[i][k]+' ('+x[1]+')').join('; ')}.`).join('\n')}\n\nNo need to repeat:\n${all.filter(s=>s[2]<2).map(s=>'- '+s[0]).join('\n')}\n\nPlan:\n${WEEKS.map(([d,t,n])=>`${d}: ${n||names(t)}`).join('\n')}`;
+$('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#tutor').textContent);$('#copied').textContent='Copied. Paste it into a message to your tutor.'}catch{getSelection().selectAllChildren($('#tutor'));$('#copied').textContent='Selected. Press Ctrl+C or Cmd+C to copy.'}});
+
+/* R: retry answers by topic. F: the lessons flow, opened from the report or by #fix */
+const R={}, F={step:0,top:[...math],days:4,age:'',ok:false};
+let after=true;
+const topic=(i,open)=>{const s=all[i],e=EV[i],t=T[i],a=R[i],d=a!==undefined;return`<details data-i="${i}" ${open?'open':''}><summary><div>${s[0]}<small>${subs(i)}</small></div><span>${s[2]} of ${s[1]} missed</span><span class="plus">≈ ${pts[i]}</span></summary><div class="ev">
+<div><h4>What to learn, and your mistakes</h4><ul class="mis">${t.m.map((x,k)=>`<li><b>${x[1]}</b><span><strong>${SUB[i][k]}</strong><br>${x[0]}<small>${CAUSE[x[2]][0]}</small></span></li>`).join('')}</ul>${s[1]<9?`<p class="small" style="margin-top:10px">We asked only ${s[1]} questions here, so your teacher ${after?'checked it on the call':'will check it on the call'}.</p>`:''}</div>
+<div><h4>One of the questions you missed</h4><p class="q" style="margin-bottom:12px">${e[0]}</p><dl><div><dt>You answered</dt><dd class="wrong">${e[1]}</dd></div><div><dt>Correct</dt><dd>${e[2]}</dd></div><div><dt>What went wrong</dt><dd>${e[3]}</dd></div><div><dt>Step by step</dt><dd><ol class="how">${t.h.map(x=>`<li>${x}</li>`).join('')}</ol></dd></div><div><dt>Next time</dt><dd>${e[4]}</dd></div></dl></div>
+<div class="full try"><h4>Now try a new one</h4><p class="q">${t.q[0]}</p><div class="opts">${t.q[1].map((o,k)=>`<button class="opt ${d?k===t.q[2]?'ok':k===a?'no':'':''}" data-r="${i}" data-v="${k}" ${d?'disabled':''}>${o}</button>`).join('')}</div>${d?`<p class="r" role="status"><b>${a===t.q[2]?'Correct.':'Not yet.'}</b> ${t.q[3]}</p>`:''}</div>
+${after?`<div class="full"><h4>Three ways to fix it</h4><div class="ways"><div><h4>On your own, free</h4><p>${t.own} In the <a href="https://satsuitequestionbank.collegeboard.org/">College Board bank</a>, choose “${t.bank}”.</p></div><div class="${i<20?'m':''}"><h4>With AceBlix</h4>${i<20?`<p>A lesson and practice on this topic, in the order of your report.</p><button class="lnk" data-go="fix">Build my Math plan</button>`:'<p>No lessons here: AceBlix teaches Math only. Use one of the other two ways.</p>'}</div><div><h4>With a tutor</h4><p>Say this: “${t.ask}”</p></div></div></div>`:''}
+</div></details>`};
+const drawTopics=()=>{const o=[...document.querySelectorAll('#topics details')].map(d=>d.open);$('#topics').innerHTML=fix.map((i,k)=>topic(i,o.length?o[k]:!k)).join('')};
+const draw=()=>{
+$('#sAfter').setAttribute('aria-pressed',after);$('#sBefore').setAttribute('aria-pressed',!after);
+document.querySelectorAll('[data-after]').forEach(e=>e.hidden=!after);document.querySelectorAll('[data-before]').forEach(e=>e.hidden=after);
+$('#status').textContent=after?'Final report, January 9':'First results, January 2';
+$('#h').textContent=after?'Fix 13 topics. Start with transitions and linear inequalities':'All 263 done. We found 13 topics to fix';
+$('#lead').textContent=after?'Your teacher has checked this list with you. The other 17 skills can wait, and nine of them need no work at all.':'These are first results. Your teacher goes through them with you on January 9, and then you get the final list and the plan.';
+drawTopics()};
+$('#topics').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;const i=+b.dataset.r;R[i]=+b.dataset.v;track('report_retry',{topic:i});const d=b.closest('details');d.outerHTML=topic(i,true);$(`details[data-i="${i}"] summary`).focus({preventScroll:true})});
+
+/* lessons flow: topics, days, plan and price, payment demo. 40-minute sessions, about 90 minutes a topic (assumption), six weeks before practice-test week */
+const MIN=90,SES=40,MAXW=6, weeksFor=(n,d)=>Math.ceil(Math.ceil(n*MIN/SES)/d), fits=d=>Math.min(9,Math.floor(MAXW*d*SES/MIN));
+const day=n=>new Date(2027,0,11+n).toLocaleDateString('en-US',{month:'short',day:'numeric'});
+const chosen=()=>math.filter(i=>F.top.includes(i)), num=n=>['No','One','Two','Three','Four','Five','Six','Seven','Eight','Nine'][n];
+const nav=(t,on=true,back='Back')=>`<div class="nav"><button class="btn" data-f="next" ${on?'':'disabled'}>${t}</button><button class="lnk" data-f="back">${back}</button></div>`;
+const MSG=()=>`My SAT diagnostic found ${math.length} Math topics to fix before March 6. AceBlix has lessons for them: $100, one payment, no renewal. Can you look at it with me?`;
+const STEP=[
+()=>`<h1 tabindex="-1">Which Math topics do you want to fix?</h1><p class="lead">All nine from your report are selected. Clear the ones you'd rather do on your own.</p><div class="pick">${math.map(i=>`<label><input type="checkbox" id="t${i}" data-t="${i}" ${F.top.includes(i)?'checked':''}><span>${all[i][0]}</span><span class="plus">≈ ${pts[i]}</span></label>`).join('')}</div><p class="note" role="status"><b>${num(chosen().length)} ${chosen().length===1?'topic':'topics'}, about ${sum(chosen().map(i=>pts[i]))} points.</b> The points are our estimate from your diagnostic, not a promised gain.</p>${nav('Continue',chosen().length>0,'Back to the report')}`,
+()=>{const n=chosen().length,ok=n<=fits(F.days),wk=weeksFor(n,F.days);return`<h1 tabindex="-1">How many days a week can you study Math?</h1><p class="lead">One session is 40 minutes. A topic takes about 90 minutes.</p><div class="opts days">${[2,3,4,5].map(d=>`<button class="opt" data-d="${d}" aria-pressed="${d===F.days}">${d} days</button>`).join('')}</div>${ok?`<p class="note" role="status"><b>You finish by ${day(wk*7-1)}.</b> That leaves the last week of February for a full practice test. Reading and Writing needs about two more sessions a week.</p>`:`<div class="note bad" role="status"><b>${num(fits(F.days))} topics fit at ${F.days} days a week, and you picked ${low(num(n))}.</b> Add a day or keep the biggest topics.<br><button class="lnk" data-f="trim">Keep the ${low(num(fits(F.days)))} biggest</button></div>`}${nav('See my plan',ok)}`},
+()=>{const c=chosen(),per=F.days*SES,g={};c.forEach((i,k)=>{const w=Math.floor(k*MIN/per);(g[w]=g[w]||[]).push(i)});return`<h1 tabindex="-1">Your Math plan to March 6</h1><p class="lead">${num(c.length)} ${c.length===1?'topic':'topics'}, ${F.days} sessions a week. Basics come before the topics that need them.</p><ul class="sched">${Object.entries(g).map(([w,a])=>`<li><span class="small">From ${day(w*7)}</span><div>${a.map(i=>`<b>${all[i][0]}</b><br><span class="small">${subs(i)}</span>`).join('<br>')}</div></li>`).join('')}<li><span class="small">From Feb 22</span><span>Full practice test in Bluebook, then your mistakes</span></li></ul><div class="offer"><p class="big">$100</p><div><h3>All AceBlix Math lessons until March 6</h3><p style="margin-top:4px">One payment. Access ends after the SAT and doesn't renew. Full refund within 7 days.</p></div></div><p style="margin-top:16px">Reading and Writing isn't included. Your report has a free plan for those four topics, and you can do the Math topics for free too.</p>${nav('Continue to payment')}`},
+()=>{const teen=F.age==='teen';return`<h1 tabindex="-1">Who is paying?</h1><p class="lead">AceBlix Math lessons until March 6: $100, one payment.</p><div class="opts"><button class="opt" data-a="adult" aria-pressed="${F.age==='adult'}">I'm 18 or older, or a parent</button><button class="opt" data-a="teen" aria-pressed="${teen}">I'm 13–17</button></div>${teen?`<div class="note"><b>A parent needs to pay and agree.</b> Send them this message.<pre id="msg" style="background:#fff">${MSG()}</pre><button class="btn" data-f="msg">Copy the message</button><p class="small" id="msgS" role="status" style="margin-top:8px"></p></div><div class="nav"><button class="lnk" data-f="back">Back</button></div>`:`${F.age?`<label class="agree"><input type="checkbox" id="ag" ${F.ok?'checked':''}><span>I agree to the terms: $100 now, no renewal, full refund within 7 days.</span></label>`:''}${nav('Try the $100 payment',F.age==='adult'&&F.ok)}<p class="small" style="margin-top:14px">Draft: no card is asked for and nothing is charged.</p>`}`},
+()=>`<h1 tabindex="-1">Your first topic is ${low(all[chosen()[0]][0])}</h1><p class="lead">This is the end of the draft. On the live page, the lessons would open now and the receipt would go to your email.</p><ul class="sched"><li><span class="small">Jan 11</span><span>First 40-minute session</span></li><li><span class="small">By ${day(weeksFor(chosen().length,F.days)*7-1)}</span><span>All your Math topics done</span></li><li><span class="small">Feb 19</span><span>Last day to register for the SAT</span></li><li><span class="small">Mar 6</span><span>SAT</span></li></ul><div class="nav"><button class="btn" data-f="report">Back to my report</button></div>`];
+const drawF=(focus)=>{$('#fixv').innerHTML=(F.step<4?`<p class="small">Step ${F.step+1} of 4</p>`:'')+`<div class="prog" aria-hidden="true">${[0,1,2,3].map(k=>`<i class="${k<=F.step?'on':''}"></i>`).join('')}</div>`+STEP[F.step]();if(focus){scrollTo(0,0);$('#fixv h1').focus({preventScroll:true})}};
+const again=sel=>{drawF();const e=$(sel);e&&e.focus({preventScroll:true})};
+$('#fixv').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const {f,d,a}=b.dataset;
+if(d){F.days=+d;return again(`[data-d="${d}"]`)}
+if(a){F.age=a;F.ok=false;return again(`[data-a="${a}"]`)}
+if(f==='trim'){F.top=[...chosen()].sort((x,y)=>w[y]-w[x]).slice(0,fits(F.days));return again('[data-f=next]')}
+if(f==='msg'){try{await navigator.clipboard.writeText(MSG());$('#msgS').textContent='Copied.'}catch{getSelection().selectAllChildren($('#msg'));$('#msgS').textContent='Selected. Press Ctrl+C or Cmd+C to copy.'}return}
+if(f==='report'){F.step=0;F.ok=false;return open('final')}
+if(f==='back'){if(!F.step)return open('final','#next');F.step--;return drawF(true)}
+if(f==='next'){F.step++;track(F.step===4?'fix_pay_demo':'fix_step',{step:F.step});drawF(true)}});
+$('#fixv').addEventListener('change',e=>{const t=e.target;if(t.dataset.t){const i=+t.dataset.t;F.top=t.checked?[...F.top,i]:F.top.filter(x=>x!==i);again('#t'+i)}else if(t.id==='ag'){F.ok=t.checked;again('#ag')}});
+
+/* views: #final, #first-results, #fix */
+const view=()=>{const h=location.hash.slice(1),fx=h==='fix';after=h!=='first-results';$('#rep').hidden=fx;$('#fixv').hidden=!fx;document.querySelector('footer').hidden=fx;draw();if(fx){$('#status').textContent='Math lessons';drawF()}if(parent!==window)parent.postMessage({aceView:fx?'fix':after?'final':'first-results'},'*')};
+const open=(h,at)=>{history.pushState(null,'','#'+h);view();const t=at&&$(at);t?t.scrollIntoView():scrollTo(0,0);if(h==='fix')$('#fixv h1').focus({preventScroll:true})};
+$('#sAfter').addEventListener('click',()=>open('final'));$('#sBefore').addEventListener('click',()=>open('first-results'));
+$('#rep').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const g=b.dataset.go;track('report_route',{route:g});if(g==='fix'){F.step=0;open('fix')}else(g==='plan'?$('#weeks'):$('#tutor')).scrollIntoView({block:'center'})});
+addEventListener('hashchange',view);addEventListener('popstate',view);
+window.__r={pts,PTS,fix,all,EV,WEEKS,T,SUB,LATER,F};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({R,F}));
+const boot=d=>{Object.assign(R,d?.R);Object.assign(F,d?.F);view()};
+hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+</script>
+</body>
+</html>
