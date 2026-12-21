@@ -121,8 +121,8 @@ footer a{margin-right:16px;display:inline-block;padding-block:10px}
 .yn button{min-width:54px;min-height:44px;background:#fff;border:1px solid var(--ink);cursor:pointer;font-weight:500}.yn button+button{border-left:0}.yn button[aria-pressed=true]{background:var(--ink);color:#fff}
 @media(prefers-reduced-motion:no-preference){.cov .b i,.line i{transition:width .35s}}
 /* three selling pages */
-.one{max-width:760px}.one .btn{margin:22px 0 10px}
-.mini{display:flex;flex-direction:column;justify-content:flex-end}.mini .halves{margin-top:14px}.cols.st{height:180px;border-bottom:1px solid var(--ink)}.cols.st span{flex:1;height:100%;display:flex;flex-direction:column-reverse;gap:2px;padding:2px 1px}.cols.st i{height:5px}
+.lead b{color:var(--ink);font-weight:600}#s-a h1 em{display:block;white-space:nowrap}#s-a h1{text-wrap:wrap}@media(min-width:901px){#s-a h1{font-size:clamp(38px,4.1vw,52px)}}
+.mini{display:flex;flex-direction:column;justify-content:flex-end}.mini .halves{margin-top:14px}.cols.st{height:112px;border-bottom:1px solid var(--ink)}.cols.st span{flex:1;height:100%;display:flex;flex-direction:column-reverse;gap:2px;padding:2px 1px}.cols.st i{height:5px}
 .top2{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px clamp(28px,5vw,72px);align-items:end}
 .top2 .btn{margin:20px 0 10px}.top2 .lead{margin-top:0}
 .board{margin-top:32px}.bh{display:flex;justify-content:space-between;align-items:center;gap:14px 24px;flex-wrap:wrap}.bh .seg{margin:0}
@@ -263,7 +263,7 @@ body.aft{display:flex;flex-direction:column;height:100dvh}#after{flex:1;width:10
 </div></section>
 
 <section id="s-report" class="grid"><div class="w">
-  <div class="mid"><h2>What the report <em>tells you</em></h2><p class="lead">Short enough to read in five minutes, clear enough to hand to a tutor. This one is an example.</p></div>
+  <div class="mid"><h2>What the Full Report <em>tells you</em></h2><p class="lead">Short enough to read in five minutes, clear enough to hand to a tutor. This one is an example.</p></div>
   <div class="report">
     <div class="panel"><span class="tag red"><span data-gaps></span> topics to fix, about <span data-pts></span> points in this example</span><h3>Fix these three first</h3><ul class="gaps" id="gaps"></ul></div>
     <div class="panel v"><span class="tag">Plan to test day</span><h3>What to study, week by week</h3><ul class="wk" id="wk"></ul><p class="small" style="margin-top:12px"><b>Already solid:</b> <span id="solid"></span>. No need to pay anyone to repeat these.</p></div>
@@ -314,14 +314,11 @@ body.aft{display:flex;flex-direction:column;height:100dvh}#after{flex:1;width:10
 
 <section id="s-tb"><div class="w"><div class="mid"><h2>All 30 SAT skills, <em>question by question</em></h2><p class="lead">One column is one skill. Select a column to see what it means, or compare it with a 98-question test.</p></div></div></section>
 
-<section id="s-a"><div class="w">
-  <div class="one"><h1></h1><p class="lead"></p><button class="btn" data-start>Book Your SAT Diagnostic <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 21 20 4M7 4h13v13"/></svg></button><p class="small">$100 once. Full refund before the first session.</p></div>
-  <div class="panel board" id="board"></div>
-</div></section>
+<div hidden><div class="panel board" id="board"></div></div>
 
-<section id="s-a3"><div class="w hero">
+<section id="s-a"><div class="w hero">
   <div><h1></h1><p class="lead"></p><button class="btn" data-start>Book Your SAT Diagnostic <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 21 20 4M7 4h13v13"/></svg></button><p class="small">$100 once. Full refund before the first session.</p></div>
-  <div class="panel mini" id="mini" role="img" aria-label="Example report: 30 SAT skills, 263 questions, 13 topics to fix shown in red"></div>
+  <div class="panel mini" id="mini" role="img" aria-label="Example Full Report: 30 SAT skills, 263 questions, 13 topics to fix shown in red"></div>
 </div></section>
 
 <section id="s-b"></section>
@@ -411,12 +408,10 @@ $('#solid').textContent=all.filter(s=>!s[2]).map(s=>s[0].toLowerCase()).join('; 
 /* every page speaks to a parent and to a student: [headline, text] */
 const GAPS={parent:["The SAT diagnostic test that shows <em>your teen's real gaps</em>",'263 questions on all 30 skills. An SAT tutor checks the results and explains what to fix first.'],student:['The SAT diagnostic test that shows <em>your real gaps</em>','263 questions on all 30 skills. An SAT tutor checks the results and explains what to fix first.']};
 /* The four published pages: the H1 is the Google Ads Headline 1 word for word (30 characters or fewer), the same for both roles. See variants.md, "Объявления". */
-const ESK={parent:['SAT Diagnostic Test <em>+ Tutor</em>',"A $100 check of all 30 SAT skills. An SAT tutor reviews your teen's results and shows what to study first."],student:['SAT Diagnostic Test <em>+ Tutor</em>','A $100 check of all 30 SAT skills. An SAT tutor reviews your results and shows what to study first.']};
+const ESK={parent:['SAT Diagnostic Test <em>+ Personal Tutor</em>',"<b>263 questions</b> on all 30 SAT skills and a <b>Full Report</b>. A personal SAT tutor guides your teen from the first session to the study plan."],student:['SAT Diagnostic Test <em>+ Personal Tutor</em>','<b>263 questions</b> on all 30 SAT skills and a <b>Full Report</b>. A personal SAT tutor guides you from the first session to your study plan.']};
 const WHO={'main-2':{parent:['SAT Score <em>Not Improving?</em>','263 questions on all 30 skills show why. An SAT tutor goes through the results with you both.'],student:['SAT Score <em>Not Improving?</em>','263 questions on all 30 skills show why. An SAT tutor goes through the results with you.']},
 'test-time':{parent:['Find Your <em>Real</em> SAT Weak Spots','Book a time, your teen starts with an SAT tutor, and you get a weekly plan to test day.'],student:['Find Your <em>Real</em> SAT Weak Spots','Book a time, start with an SAT tutor, and get a weekly plan to test day.']},
 'every-skill':ESK,
-'every-skill-short':ESK,
-'every-skill-board':ESK,
 main:{parent:['263-Question <em>SAT Diagnostic</em>','One $100 diagnostic shows which topics need a tutor and which your teen already knows.'],student:['263-Question <em>SAT Diagnostic</em>','One $100 diagnostic shows which topics need work and which you can skip.']}};
 const ROLE={parent:['What this gives you <em>as a parent</em>',[['What you learn','Which topics your teen needs to fix and which are fine. The report takes about five minutes to read.'],['What you do','Pay once, agree to the live sessions, and join the results review. You can join the first session too.'],['What comes after','The plan is yours: use it on your own, with any tutor, or with AceBlix Math lessons. No pressure, no package to buy.']],'Questions <em>parents ask</em>'],
 student:['What this means <em>for you</em>',[['What you do','Five sessions at home, on your own schedule. Pause any time. “I don\'t know” is a fine answer.'],['What you get','A short list of what to fix, what to practice, and what to leave alone, in order.'],['What your parent sees','The findings and the plan, not every answer.']],'Questions <em>students ask</em>']};
@@ -427,9 +422,9 @@ const drawSeats=()=>{const n=slots().filter(d=>d<weekEnd()).length;$('#left').cl
 const WORRY={parent:['What parents <em>worry about</em>',[['“Is this another sales call?”','No. Both live sessions are about your teen\'s results. After the report, you choose: on your own, with any tutor, or with AceBlix Math lessons. No pressure, no package to buy.'],['“Will my teen finish it?”','Your SAT tutor sets the schedule in the first session. There are five sessions of about 50 questions, and your teen can pause any time.'],['“Will I understand the report?”','Yes. It takes about five minutes to read, and you can ask questions in the results review.']]],
 student:['What students <em>worry about</em>',[['“263 questions is a lot.”','You answer them in five sessions, on your own schedule. Pause any time; your answers are saved.'],['“What if I do badly?”','Nobody grades you. Your mistakes show what to fix, and “I don\'t know” is a fine answer.'],['“Will my parents see everything?”','They see the findings and the plan, not every answer.']]]};
 /* the role is set by the ad link (?for=parent or ?for=student); one line under the subheadline shows it and switches it */
-const setWho=w=>{S.role=w;const h=$('#land h1'),x=WHO[page][w];if(h){h.innerHTML=x[0];const s=h.closest('section');s.querySelector('.lead').textContent=x[1];s.querySelector('.lead').after(whoEl)}
+const setWho=w=>{S.role=w;const h=$('#land h1'),x=WHO[page][w];if(h){h.innerHTML=x[0];const s=h.closest('section');s.querySelector('.lead').innerHTML=x[1];s.querySelector('.lead').after(whoEl)}
 whoEl.dataset.role=w;whoEl.setAttribute('role','group');whoEl.setAttribute('aria-label','Version of this page');whoEl.innerHTML=[['parent','For parents'],['student','For students']].map(([k,l])=>`<button class="rl" data-who="${k}" aria-pressed="${k===w}">${l}</button>`).join(' · ');
-const o=ROLE[w],q=page==='main-2'||page.startsWith('every-skill')||page==='test-time'?WORRY[w]:o;secs.role.querySelector('#rh').innerHTML=q[0];secs.role.querySelector('#rb').innerHTML=q[1].map(c=>`<div class="panel"><h3>${c[0]}</h3><p>${c[1]}</p></div>`).join('');$('#fh').innerHTML=o[2];
+const o=ROLE[w],q=page==='main-2'||page==='every-skill'||page==='test-time'?WORRY[w]:o;secs.role.querySelector('#rh').innerHTML=q[0];secs.role.querySelector('#rb').innerHTML=q[1].map(c=>`<div class="panel"><h3>${c[0]}</h3><p>${c[1]}</p></div>`).join('');$('#fh').innerHTML=o[2];
 const P1=w==='parent';stEl.innerHTML=[['','Online','Pick a time',P1?'Answer a few short questions, choose the first session, and pay $100 once.':'Answer a few short questions and choose your first session. If you are under 18, a parent pays.'],['t','Live session',P1?'Meet the SAT tutor':'Meet your SAT tutor',P1?'Your teen sets a goal and answers the first 13 questions with the tutor. You can join.':'Set your goal and SAT date, then answer the first 13 questions together.'],['','At home','Answer 250 questions',P1?'Five sessions of about 50 questions. Your teen takes them on their own schedule and can pause any time.':'Five sessions of about 50 questions, on your own schedule. Pause any time.'],['t','Live session','See the real gaps',P1?'The tutor checks the answers and explains the results to you both.':'Your tutor checks your answers and shows what to fix first.'],['','Until the SAT','Follow the plan',P1?'Week by week: on your own, with any tutor, or with AceBlix Math lessons. Pay only for the topics that need help.':'Week by week: on your own, with any tutor, or with AceBlix Math lessons. Skip what you already know.']].map(x=>`<li class="${x[0]}"><p class="when">${x[1]}</p><h3>${x[2]}</h3><p>${x[3]}</p></li>`).join('');
 drawH()};
 const calc=()=>{const h=+$('#hrs').value,r=+$('#rate').value,t=h*r,m=Math.max(t,100),f='$'+t.toLocaleString('en-US');$('#hrsO').value=h;$('#rateO').value='$'+r;$('#tot').textContent=$('#tot2').textContent=f;$('#b1').style.width=t/m*100+'%';$('#b2').style.width=100/m*100+'%'};
@@ -516,8 +511,6 @@ const VAR={
 main:{n:'Main',o:'SAT Diagnostic · $100',s:['steps','map','role','how','report','cost','compare','faq','close']},
 'test-time':{n:'Book a test time',own:1,o:'SAT Diagnostic · $100',s:[]},
 'every-skill':{n:'A. Every skill',own:1,o:'SAT Diagnostic · $100',s:['a','tb','steps','role','only','report','now','faq']},
-'every-skill-short':{n:'A2. Every skill, short',own:1,o:'SAT Diagnostic · $100',s:['a','tb','only','report','buy','now','faq']},
-'every-skill-board':{n:'A3. Every skill, board',own:1,o:'SAT Diagnostic · $100',s:['a3','tb','steps','role','only','report','now','faq']},
 'main-2':{n:'Main v2',own:1,o:'SAT Diagnostic · $100',s:['h','steps','role','says','report','only','now','faq']}};
 VAR['test-time'].s=['t',...VAR['every-skill'].s.slice(1)];   // same blocks as page A, with its own first screen
 const H={hrs:10,rate:70,i:0,a:[],full:false,date:null,yn:{}};
@@ -548,7 +541,7 @@ const n98=MAP.flatMap(([,s],d)=>s.map((x,i)=>Math.floor(SAT98[d]/s.length)+(i<SA
 const drawBoard=()=>{const n=k=>X.full?all[k][1]:n98[k],m=k=>X.full?all[k][2]:Math.round(all[k][2]/all[k][1]*n98[k]),sure=all.filter((_,k)=>n(k)>=5).length;
 const col=(s,k)=>{const q=n(k),b=m(k),bad=q>=5&&b/q>=.5;return`<button data-x="k" data-v="${k}" aria-pressed="${X.k===k}" aria-label="${esc(s[0])}: ${b} of ${q} missed">${Array.from({length:s[1]},(_,i)=>`<i${i>=q?' class="e"':i>=q-b?` class="${bad?'r':'g'}"`:''}></i>`).join('')}</button>`};
 const s=all[X.k],q=n(X.k),b=m(X.k),say=q<5?`Only about ${q} ${q===1?'question':'questions'}. Too few to tell a slip from a real gap.`:b/q>=.5?`${b} of ${q} missed. This is a real gap, so it goes to the top of the plan.`:b?`${b} of ${q} missed. Practice it after the red topics.`:'No mistakes. Leave it alone.';
-const mini=$('#mini');if(mini&&!mini.dataset.done){mini.dataset.done=1;const sc=s=>`<span>${Array.from({length:s[1]},(_,i)=>`<i class="${i>=s[1]-s[2]?(gap(s)?'r':'g'):''}"></i>`).join('')}</span>`;mini.innerHTML=`<span class="tag red">Example report</span><h3>${nGap} of 30 SAT skills to fix</h3><div class="halves"><div><div class="cols st">${all.slice(0,20).map(sc).join('')}</div><h3>Math <span>20 skills</span></h3></div><div><div class="cols st">${all.slice(20).map(sc).join('')}</div><h3>Reading and Writing <span>10 skills</span></h3></div></div><p class="small" style="margin-top:10px">One column is one skill, one square is one question. Red is a topic to fix.</p>`}
+const mini=$('#mini');if(mini&&!mini.dataset.done){mini.dataset.done=1;const sc=s=>`<span>${Array.from({length:s[1]},(_,i)=>`<i class="${i>=s[1]-s[2]?(gap(s)?'r':'g'):''}"></i>`).join('')}</span>`;mini.innerHTML=`<span class="tag red">Example Full Report</span><h3>${nGap} of 30 SAT skills to fix</h3><div class="halves"><div><div class="cols st">${all.slice(0,20).map(sc).join('')}</div><h3>Math <span>20 skills</span></h3></div><div><div class="cols st">${all.slice(20).map(sc).join('')}</div><h3>Reading and Writing <span>10 skills</span></h3></div></div><p class="small" style="margin-top:10px">One column is one skill, one square is one question. Red is a topic to fix.</p>`}
 $('#board').innerHTML=`<div class="bh">${X.full?`<p class="stat red"><b>${nGap} topics</b>to fix in this example</p>`:`<p class="stat"><b>About ${sure} of 30</b>skills get five questions or more</p>`}<div class="seg" role="group" aria-label="Number of questions"><button data-x="full" data-v="" aria-pressed="${!X.full}">98, like the SAT</button><button data-x="full" data-v="1" aria-pressed="${X.full}">263, ours</button></div></div><div class="halves"><div><div class="cols">${all.slice(0,20).map(col).join('')}</div><h3>Math <span>20 skills</span></h3></div><div><div class="cols">${all.slice(20).map((x,i)=>col(x,i+20)).join('')}</div><h3>Reading and Writing <span>10 skills</span></h3></div></div><p class="note" role="status"><b>${s[0]}.</b> ${say}</p><p class="small" style="margin-top:10px">Example student. One square is one question. Red is a real gap, gray is a one-off mistake.</p>`};
 const EV=[[10,'A jacket costs $60 after a 25% discount. What was the original price?','$75','$80','Added 25% to the sale price. The discount was 25% of the original.','Week 1: find which number the percent is taken from'],
 [4,'Which values of x make −2x + 3 > 11 true?','x > −4','x < −4','Did not flip the sign when dividing by −2.','Week 2: multiply and divide inequalities by negatives'],
