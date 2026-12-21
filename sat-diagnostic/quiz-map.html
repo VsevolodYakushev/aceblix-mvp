@@ -72,7 +72,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--brand);outline-offs
 <body>
 <section class="grid"><div class="w">
   <h1>Квиз-воронка: вопросы, ответы и сценарии</h1>
-  <p class="lead">Путь от кнопки «Book the diagnostic» до оплаты $100. Родитель проходит 8 экранов, ученик 9: только он решает пять вопросов SAT. Нажмите на экран, чтобы перейти к его описанию.</p>
+  <p class="lead">Путь от кнопки «Book Your SAT Diagnostic» до оплаты $100. Родитель проходит 8 экранов, ученик 9: только он решает пять вопросов SAT. Нажмите на экран, чтобы перейти к его описанию.</p>
   <div class="route" id="route"></div>
 </div></section>
 
@@ -115,7 +115,7 @@ $('#route').innerHTML=lane('Родитель','8 экранов, платит с
 const SC=[
 ['Родитель подростка','Основной путь, платит сразу',[
 ['Кто и возраст',"{I'm a parent}, {13–17}",'Дальше все тексты обращены к родителю.'],
-['Вуз мечты','University of Texas at Austin','{Middle range of enrolled students who sent SAT scores: about 1230–1490.}'],
+['Вуз мечты','University of Texas at Austin','{Middle 50% SAT range: 1230–1490.}'],
 ['Балл сейчас','{SAT or a full practice test}, 1150','Балл запомнили, он понадобится на экране «План».'],
 ['Дата SAT','{March 6, 2027}','{14 days for the questions.} {Every gap, in order.} Ниже ближайшее время с преподавателем.'],
 ['План','{Choose a start time}','{80 points} до нижней границы диапазона: 1230 − 1150.'],
@@ -123,29 +123,29 @@ const SC=[
 ['Оплата','Ставит галочку, платит $100',"{I'm the student's parent or legal guardian.} Время держится 15 минут."]],
 'Запись сделана. Экран {This is where it begins}: дата звонка, срок для пяти блоков и день SAT.'],
 ['Ученик 13–17 лет','Всё заполняет сам, платит родитель',[
-['Кто и возраст',"{I'm the student}, {13–17}",'{You can fill this in. A parent will need to pay and agree before the first call.}'],
-['Вуз мечты','{MIT}','{Middle range of enrolled students who sent SAT scores: about 1510–1580.}'],
+['Кто и возраст',"{I'm the student}, {13–17}",'{You can fill this in. A parent will need to pay and agree before the first session.}'],
+['Вуз мечты','{MIT}','{Middle 50% SAT range: 1510–1580.}'],
 ['Балл сейчас','{SAT or a full practice test}, 1150','Балл запомнили.'],
-['Дата SAT','{March 6, 2027}, затем {Hold this time}','{Your first call: Friday, December 18 at 4:00 PM} {Held for you for 15 minutes.}'],
+['Дата SAT','{March 6, 2027}, затем {Hold this time}','{Your first session: Friday, December 18 at 4:00 PM} {Held for you for 15 minutes.}'],
 ['5 вопросов','Четыре верных, один {I don\'t know}',"{4 of 5 correct. That's a sample, not a diagnosis: five questions can't show what to study. 263 can.}"],
-['План','{Meet the teacher}','{360 points} до нижней границы MIT: 1510 − 1150.'],
+['План','{Meet your tutor}','{360 points} до нижней границы MIT: 1510 − 1150.'],
 ['Время','{Hold this time}','Время уже выбрано, остаётся подтвердить.'],
-['Оплата','{See what happens next}','{Ask a parent to finish} {A parent pays and agrees to the calls. Your time is held for 24 hours.}']],
-'Запись ждёт родителя. Экран {Waiting for a parent}: {Once a parent pays and agrees, the call is confirmed.}'],
+['Оплата','{See what happens next}','{Ask a parent to finish} {A parent pays and agrees to the live sessions. Your time is held for 24 hours.}']],
+'Запись ждёт родителя. Экран {Waiting for a parent}: {Once a parent pays and agrees, the session is confirmed.}'],
 ['Ученик 18+, ничего не решил','Без вуза, балла и даты',[
 ['Кто и возраст',"{I'm the student}, {18 or older}",'Родитель не нужен.'],
 ['Вуз мечты','{Not sure yet}','Экран пропущен без ответа.'],
 ['Балл сейчас',"{Haven't taken one}",'Поле для балла не появляется.'],
 ['Дата SAT','{Not sure yet}',"{We'd suggest March 6: it leaves time to work on the gaps.}"],
 ['5 вопросов','{Skip the quiz}','Сразу открывается план.'],
-['План','{Choose a start time}','Вместо диапазона вуза: {Set on the call}. Разрыв в баллах не показан.'],
+['План','{Choose a start time}','Вместо диапазона вуза: {Set in the first session}. Разрыв в баллах не показан.'],
 ['Время','Friday, December 18, {4:00 PM}','{Emily will be waiting for you on Friday, December 18 at 4:00 PM.}'],
-['Оплата','Ставит галочку, платит $100','{I agree to the two calls and to how my answers are used.}']],
+['Оплата','Ставит галочку, платит $100','{I agree to the two live sessions, the Terms, and the Privacy Policy.}']],
 'Запись сделана. Цель и балл преподаватель уточнит на первом звонке.'],
 ['До SAT меньше двух недель','Посетитель зашёл 24 февраля 2027',[
 ['Кто и возраст',"{I'm a parent}, {13–17}",'Обычное начало.'],
 ['Вуз и балл','Любые ответы','Как в первом сценарии.'],
-['Дата SAT','{March 6, 2027}',"{There isn't enough time to use the results.} {We ask for at least two weeks after the first call.} Кнопка Continue не работает."],
+['Дата SAT','{March 6, 2027}',"{There isn't enough time to use the results.} {We ask for at least two weeks after the first session.} Кнопка Continue не работает."],
 ['Дата SAT','{Switch to May 1}','{14 days for the questions.} Можно идти дальше.'],
 ['План и дальше','Как обычно','План строится до 1 мая.']],
 'На 6 марта не продаём, запись возможна на следующий SAT. Если человек не хочет менять дату, путь закончен.'],
@@ -172,28 +172,28 @@ const V=[
 [["{I'm a parent}",'8 экранов, без вопросов SAT. Тексты про {your teen}.'],["{I'm the student}",'9 экранов, с пятью вопросами SAT.'],['{13–17}','Ученик предупреждён, что платит родитель. Родитель идёт дальше без пометки.'],['{18 or older}','Ученик платит сам.'],['{Under 13}','Стоп: диагностика с 13 лет.',1]]],
 ['col','Вуз мечты: ставим цель по баллу','Видят оба. Можно выбрать до трёх вузов или ни одного.',
 two("What's your teen's dream college?","What's your dream college?")+ld('Pick up to three. You can change them later.')+ul(['MIT','Stanford','Harvard','Yale','Princeton','Columbia'])+lb('Or type any college'),
-[['Вуз с данными, например MIT','Диапазон баллов: {about 1510–1580} и пометка {This is not a cutoff.}'],['Caltech, University of Washington','{No SAT range in the federal data. The teacher will help set a goal.}'],['UC Berkeley, UCLA и ещё четыре UC','{Does not consider SAT scores for admission.}'],['Вуза нет в списке',"{We don't have a score range for this college yet. The teacher will help set a goal.}"],['{Not sure yet}','Идём дальше, в плане будет {Set on the call}.'],['Выбрано несколько','Цель берём по вузу с самой высокой нижней границей.']]],
+[['Вуз с данными, например MIT','Диапазон баллов: {Middle 50% SAT range: 1510–1580.} и пометка {This is not a cutoff.}'],['Caltech, University of Washington','{No SAT range in the federal data. Your tutor will help set a goal.}'],['UC Berkeley, UCLA и ещё четыре UC','{Does not consider SAT scores for admission.}'],['Вуза нет в списке',"{We don't have a score range for this college yet. Your tutor will help set a goal.}"],['{Not sure yet}','Идём дальше, в плане будет {Set in the first session}.'],['Выбрано несколько','Цель берём по вузу с самой высокой нижней границей.']]],
 ['now','Текущий балл','Видят оба. Балл вводить необязательно.',
-two('Where is your teen now?','Where are you now?')+ul(['SAT or a full practice test','PSAT',"Haven't taken one"])+lb('Total score'),
+two('What has your teen taken so far?','What have you taken so far?')+ul(['SAT or a full practice test','PSAT',"Haven't taken one"])+lb('Total score'),
 [['SAT и балл','В плане покажем, сколько баллов до цели. Принимаем от 400 до 1600.'],['PSAT и балл','От 320 до 1520. Разрыв до цели не считаем: шкала другая.'],['Поле пустое','Идём дальше, разрыва в плане нет.'],['Ошибка в балле, например 1105','{Enter a score from 400 to 1600, ending in 0, or leave it empty.}'],["{Haven't taken one}",'Поле балла не показываем.']]],
 ['date','Дата SAT решает, сколько дней на 263 вопроса','Видят оба. Дни считаем от первого свободного времени преподавателя.',
-`<h4>${e('When is the SAT?')}</h4>`+ul(['March 6, 2027','May 1, 2027','June 5, 2027','August 28, 2027','Not sure yet'])+lb('Next open time with a teacher')+btn('Hold this time'),
+`<h4>${e('When is the SAT?')}</h4>`+ul(['March 6, 2027','May 1, 2027','June 5, 2027','August 28, 2027','Not sure yet'])+lb('Next open time with an SAT tutor')+btn('Hold this time'),
 [['56 дней и больше','{14 days for the questions.} {Every gap, in order.}'],['От 28 до 55 дней','{7 days for the questions.} {The topics that carry the most points come first.}'],['От 14 до 27 дней','{5 days for the questions.} {Three to five topics. The rest waits until after the test.}'],['Меньше 14 дней','На эту дату не продаём, предлагаем следующий SAT.',1],['{Not sure yet}','Предлагаем ближайшую дату, до которой есть 56 дней.'],['{Hold this time}','Ближайшее время сразу закреплено, на экране с преподавателем его останется подтвердить.']]],
 ['quiz','Пять вопросов SAT: попробовать формат','Видит только ученик.',
 `<h4>${e('Try 5 questions')}</h4>`+ld('Question 1 of 5. Math.')+ul(['160','240','400','640',"I don't know"])+`<p class="ld">${e('Skip the quiz')}</p>`,
 [['Верный ответ','Зелёная рамка и разбор.'],['Неверный ответ','Отмечены оба: {Your answer} и {Correct}, ниже разбор.'],["{I don't know}",'Показан верный ответ и разбор. В итоге не засчитан.'],['{Skip the quiz}','Сразу открывается план.'],['После пятого','Число верных и честная оговорка: пять вопросов ничего не доказывают. На план ответы не влияют.']]],
 ['plan','План: цель, дата, срок и цена','Видят оба. Здесь в квизе впервые появляется $100.',
-two("Your teen's plan",'Your plan')+ul(['Onboarding call','5 blocks','Results call','Report and plan'])+ld('$100, one payment. Full refund before the onboarding call starts.')+btn('Choose a start time'),
-[['Есть вуз и балл SAT ниже цели','{80 points} {to reach the lower end of that range from 1150.}'],['Балл уже в диапазоне или выше','Родителю: {Your teen is already at or above the lower end of that range.}'],['Нет вуза или балла SAT','Строки о разрыве нет.'],['Время уже закреплено','Кнопка меняется на {Meet the teacher}.']]],
+two("Your teen's plan",'Your plan')+ul(['First session','5 sessions','Results review','Report and plan'])+ld('$100 once. Full refund before the first session starts.')+btn('Choose a start time'),
+[['Есть вуз и балл SAT ниже цели','{80 points} {to reach the lower end of that range from 1150.}'],['Балл уже в диапазоне или выше','Родителю: {Your teen is already at or above the lower end of that range.}'],['Нет вуза или балла SAT','Строки о разрыве нет.'],['Время уже закреплено','Кнопка меняется на {Meet your tutor}.']]],
 ['slot','Преподаватель и время первого звонка','Видят оба. Преподаватель и календарь пока ненастоящие.',
-`<h4>${e('Meet the teacher')}</h4>`+lb('Emily Carter')+ld('SAT teacher, Math and Reading & Writing')+`<p class="lb">${e('7 spots left this week.')}</p>`+ul(['4:00 PM','5:15 PM'])+btn('Hold this time'),
+`<h4>${e('Meet your tutor')}</h4>`+lb('Emily Carter')+ld('SAT tutor, Math and Reading and Writing')+`<p class="lb">${e('7 spots left this week.')}</p>`+ul(['4:00 PM','5:15 PM'])+btn('Hold this time'),
 [['Выбрано время','{Emily will be waiting for you}, день и час. Просьба перенести заранее, если не получается.'],['Время слишком близко к SAT','{This time is less than two weeks before the test. Pick an earlier time or a later SAT.}',1],['Из-за времени дней стало меньше','Показываем новый срок для вопросов до оплаты.'],['На неделе нет мест','{This week is full.} Ниже время на следующей неделе.']]],
 ['pay','Оплата $100','Видят оба, экраны разные. Карту черновик не спрашивает.',
-`<h4><small>Родителю и ученику 18+</small>${e('Review and pay')}</h4><h4><small>Ученику 13–17</small>${e('Ask a parent to finish')}</h4>`+ld('Two calls with a teacher, 263 questions, the report and the plan')+ld('$100, one payment, nothing renews')+btn('Try the $100 checkout'),
+`<h4><small>Родителю и ученику 18+</small>${e('Review and pay')}</h4><h4><small>Ученику 13–17</small>${e('Ask a parent to finish')}</h4>`+ld('Two live sessions with an SAT tutor, 263 questions, the report, and the plan')+ld('$100 once, nothing renews')+btn('Try the $100 checkout'),
 [['Родитель подростка','Подтверждает, что он родитель или опекун, и платит.'],['Ученик 18+','Соглашается на звонки и платит сам.'],['Ученик 13–17','Оплаты нет. На живой странице здесь будет личная ссылка для родителя, время держим 24 часа.'],['Нет галочки','Кнопка оплаты не работает.'],['Прошло 15 минут','Бронь снята, возврат к выбору времени.']]],
 ['done','Что дальше','Видят оба.',
 `<h4><small>После оплаты</small>${e('This is where it begins')}</h4><h4><small>Ученику 13–17</small>${e('Waiting for a parent')}</h4>`+ul(['December 18','By January 1','March 6']),
-[['Первая дата','{Onboarding call with the teacher. Have a pencil, paper and a calculator ready.}'],['Вторая дата','{Five blocks finished. The results call comes next.}'],['Третья дата','День SAT.']]]];
+[['Первая дата','{First session with your SAT tutor. Have a pencil, paper, and a calculator ready.}'],['Вторая дата','{Five sessions finished. The results review comes next.}'],['Третья дата','День SAT.']]]];
 $('#scr').innerHTML=V.map(([k,h,who,m,b],i)=>`<article class="scr" id="${k}"><div class="mock">${m}</div><div><h3 class="what"><b>${i+1}</b><span>${h}</span></h3><p class="who">${who}</p><ul class="br">${b.map(x=>`<li${x[2]?' class="stop"':''}><span>${t(x[0])}</span><span>${t(x[1])}</span></li>`).join('')}</ul></div></article>`).join('');
 
 const QS=[
@@ -205,7 +205,6 @@ const QS=[
 $('#qs').innerHTML=QS.map((q,i)=>`<article><p class="small">Вопрос ${i+1} из 5, ${q[0]}</p><p class="t">${e(q[1])}</p><ul>${q[2].map((o,k)=>`<li${k===q[3]?' class="ok"':''}>${e(o)}${k===q[3]?'<span>Верно</span>':''}</li>`).join('')}</ul><p class="ex">${e(q[4])}</p></article>`).join('')+`<article class="sum"><h3>Итог квиза</h3><p>${t("{4 of 5 correct. That's a sample, not a diagnosis: five questions can't show what to study. 263 can.}")}</p><p>Меняется только число верных. Отдельных текстов для 0 или 5 верных нет.</p></article>`;
 
 $('#fix').innerHTML=[
-['Родитель ученика 18+ соглашается за чужие ответы',`Он видит текст для ученика: ${t('{I agree to the two calls and to how my answers are used.}')} Нужна своя формулировка, а согласие на звонки должен дать сам ученик.`],
 ['Вопрос о регистрации на SAT никто не увидит','В квизе есть проверка «регистрация закрыта, вы уже записаны?» и напоминание о поздней регистрации. Но к этому дню до экзамена остаётся меньше 14 дней, и квиз останавливает человека раньше.'],
 ['Бронь на экране даты не истекает честно','Обещаны 15 минут, но счётчика там нет, а на экране оплаты отсчёт может начаться заново. Либо показать таймер, либо убрать обещание.'],
 ['Два тупика без выхода','Младше 13 лет и отказ менять дату SAT. Можно предложить бесплатный материал или письмо о следующей дате.'],
