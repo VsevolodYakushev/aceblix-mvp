@@ -38,7 +38,7 @@ header{position:sticky;top:0;z-index:9;background:#fff;border-bottom:1px solid v
 header .w{display:flex;align-items:center;gap:8px 20px;min-height:72px}
 .offer{margin-left:auto;text-align:right;line-height:1.3}.offer b{display:block;font-weight:650}.offer span{font-size:14px;color:var(--muted)}
 header .btn{width:auto;min-height:48px;font-size:16px;gap:12px;padding:0 16px;flex:none}header .btn svg{width:18px}
-.pages{display:flex;gap:4px 18px;overflow-x:auto;white-space:nowrap;margin-top:2px}.pages a{flex:none;padding-block:11px}.pages a[aria-current]{font-weight:650;color:#5b21b6}
+.pages{display:flex;gap:4px 18px;overflow-x:auto;white-space:nowrap;margin-top:2px}.pages a{flex:none;padding-block:11px}.pages a[aria-current]{font-weight:650;color:#5b21b6}.pages .brk{flex:0 0 100%;height:0}@media(max-width:900px){.pages .brk{display:none}}
 .logo{display:flex;align-items:center;gap:8px;font-size:19px;font-weight:700;letter-spacing:-.03em;text-decoration:none;min-height:44px;background:none;border:0;cursor:pointer;padding:0}
 .logo b{color:var(--brand)}.logo svg{width:30px;height:30px}
 .seg{display:inline-flex;border:1px solid var(--ink);margin-bottom:22px}
@@ -58,6 +58,10 @@ header .btn{width:auto;min-height:48px;font-size:16px;gap:12px;padding:0 16px;fl
 .plain:hover{background:var(--soft)}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,4vw,60px);align-items:start}
 .hero .btn{margin:26px 0 10px}
+.ph{align-items:center}.phimg{position:relative;margin:0}.phimg img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.phcard{position:absolute;left:-28px;bottom:28px;background:#fff;border:1px solid var(--line);box-shadow:0 10px 30px #0000001f;padding:14px 18px;max-width:300px;font-size:15px}.phcard b{display:block;font-weight:650;font-size:16px}.phcard span{display:block;color:var(--muted)}.phcard .r{color:var(--bad);font-weight:600}
+.pst{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:36px;list-style:none;counter-reset:p}.pst li{background:#fff;border:1px solid var(--line);counter-increment:p}.pst img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}.pst div{padding:16px 18px 20px}.pst h3{font-size:20px}.pst h3:before{content:counter(p) ". ";color:var(--brand)}.pst p{color:var(--muted);margin-top:6px}
+@media(max-width:900px){.phcard{left:12px;bottom:12px;max-width:calc(100% - 24px)}.pst{grid-template-columns:minmax(0,1fr)}.pst li{display:grid;grid-template-columns:120px minmax(0,1fr)}.pst img{height:100%;aspect-ratio:auto}.pst div{padding:12px 14px}.pst h3{font-size:18px}}
 .panel{background:#fff;border:1px solid var(--line);padding:clamp(18px,2.2vw,28px)}
 .panel.v{background:var(--soft);border-color:var(--edge)}
 .tag{display:inline-block;font:500 13px/1 "JetBrains Mono",monospace;background:var(--soft);color:#5b21b6;padding:7px 9px;margin-bottom:12px}
@@ -316,6 +320,15 @@ body.aft{display:flex;flex-direction:column;height:100dvh}#after{flex:1;width:10
 
 <div hidden><div class="panel board" id="board"></div></div>
 
+<section id="s-p"><div class="w hero ph">
+  <div><h1></h1><p class="lead"></p><button class="btn" data-start>Book Your SAT Diagnostic <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 21 20 4M7 4h13v13"/></svg></button><p class="small">$100 once. Full refund before the first session.</p></div>
+  <figure class="phimg"><img id="phI" alt="" width="1200" height="900"><figcaption class="phcard" id="phC"></figcaption></figure>
+</div></section>
+
+<section id="s-pst"><div class="w"><div class="mid"><h2>How it <em>works</em></h2></div><ol class="pst" id="pstL"></ol></div></section>
+
+<section id="s-pend"><div class="w mid"><h2 id="pendH"></h2><p class="lead">Each tutor takes up to 8 new students a week.</p><button class="btn" data-start style="margin-top:26px">Book Your SAT Diagnostic <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 21 20 4M7 4h13v13"/></svg></button></div></section>
+
 <section id="s-a"><div class="w hero">
   <div><h1></h1><p class="lead"></p><button class="btn" data-start>Book Your SAT Diagnostic <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 21 20 4M7 4h13v13"/></svg></button><p class="small">$100 once. Full refund before the first session.</p></div>
   <div class="panel mini" id="mini" role="img" aria-label="Example Full Report: 30 SAT skills, 263 questions, 13 topics to fix shown in red"></div>
@@ -409,6 +422,18 @@ $('#solid').textContent=all.filter(s=>!s[2]).map(s=>s[0].toLowerCase()).join('; 
 const GAPS={parent:["The SAT diagnostic test that shows <em>your teen's real gaps</em>",'263 questions on all 30 skills. An SAT tutor checks the results and explains what to fix first.'],student:['The SAT diagnostic test that shows <em>your real gaps</em>','263 questions on all 30 skills. An SAT tutor checks the results and explains what to fix first.']};
 /* The four published pages: the H1 is the Google Ads Headline 1 word for word (30 characters or fewer), the same for both roles. See variants.md, "Объявления". */
 const ESK={parent:['SAT Diagnostic Test <em>+ Personal Tutor</em>',"<b>263 questions</b> on all 30 SAT skills and a <b>Full Report</b>. A personal SAT tutor guides your teen from the first session to the study plan."],student:['SAT Diagnostic Test <em>+ Personal Tutor</em>','<b>263 questions</b> on all 30 SAT skills and a <b>Full Report</b>. A personal SAT tutor guides you from the first session to your study plan.']};
+/* Short pages with photos (owner feedback, 2026-12-23): less text, one mention of the price, a stock photo that matches the search pain.
+   Photos: Unsplash, free licence, ids in README. H1 stays the same as the long page, so the ad headline still matches. */
+const PH={
+'main-p':{h:'main',img:'hero-parent',alt:'A parent and a teen look worried at a laptop',parent:['See which topics need a tutor and which your teen already knows.','<b>Full Report</b><span>Percentages: 4 of 5 missed</span><span>Inequalities: 7 of 9 missed</span><span>17 skills already solid</span>'],student:['See which topics need work and which you can skip.','<b>Full Report</b><span>Percentages: 4 of 5 missed</span><span>Inequalities: 7 of 9 missed</span><span>17 skills already solid</span>']},
+'test-time-p':{h:'test-time',img:'hero-test',alt:'A student fills in an answer sheet',parent:['A practice test gives a score. We show which topics cost your teen points.','<b>Practice test: 1150</b><span class="r">Diagnostic: 13 topics to fix</span>'],student:['A practice test gives a score. We show which topics cost you points.','<b>Practice test: 1150</b><span class="r">Diagnostic: 13 topics to fix</span>']},
+'every-skill-p':{h:'every-skill',img:'hero-tutor',alt:'A student talks to a tutor on a video call',parent:['All 30 SAT skills checked. A personal tutor explains the results to you both.','<b>263 questions</b><span>30 SAT skills</span><span>2 live sessions with a tutor</span>'],student:['All 30 SAT skills checked. A personal tutor explains the results live.','<b>263 questions</b><span>30 SAT skills</span><span>2 live sessions with a tutor</span>']},
+'main-2-p':{h:'main-2',img:'hero-stuck',alt:'A student holds his head over a laptop',parent:["More practice won't help if no one knows what's wrong. Find out what it is.",'<b>Why the score is stuck</b><span class="r">Inequalities: 7 of 9 missed</span><span>The sign isn\'t flipped</span>'],student:["More practice won't help if you don't know what's wrong. Find out what it is.",'<b>Why your score is stuck</b><span class="r">Inequalities: 7 of 9 missed</span><span>The sign isn\'t flipped</span>']}};
+const PSTEP={parent:[['step-tutor','A tutor and your teen sitting together at a laptop','Your teen meets the tutor','They set a goal and do the first 13 questions together.'],['step-home','A teen working on a laptop at home','250 questions at home','Whenever it suits, with breaks.'],['step-plan','A hand writing in a planner','You get the plan','The tutor explains the results to you both, week by week.']],
+student:[['step-tutor','A tutor and a student sitting together at a laptop','Meet your tutor','Set a goal and do the first 13 questions together.'],['step-home','A teen working on a laptop at home','250 questions at home','Whenever it suits you, with breaks.'],['step-plan','A hand writing in a planner','Get your plan','The tutor shows what to fix first, week by week.']]};
+const drawP=w=>{const c=PH[page];if(!c)return;const x=c[w];$('#s-p .lead').textContent=x[0];$('#phI').src='img/'+c.img+'.jpg';$('#phI').alt=c.alt;$('#phC').innerHTML=x[1];
+$('#pstL').innerHTML=PSTEP[w].map(([i,a,h,p])=>`<li><img src="img/${i}.jpg" alt="${a}" width="720" height="480" loading="lazy"><div><h3>${h}</h3><p>${p}</p></div></li>`).join('');
+const n=slots().filter(d=>d<weekEnd()).length;$('#pendH').innerHTML=n?`${n} ${n===1?'spot':'spots'} <em>left this week</em>`:'Book your <em>first session</em>'};
 const WHO={'main-2':{parent:['SAT Score <em>Not Improving?</em>','263 questions on all 30 skills show why. An SAT tutor goes through the results with you both.'],student:['SAT Score <em>Not Improving?</em>','263 questions on all 30 skills show why. An SAT tutor goes through the results with you.']},
 'test-time':{parent:['Find Your <em>Real</em> SAT Weak Spots','Book a time, your teen starts with an SAT tutor, and you get a weekly plan to test day.'],student:['Find Your <em>Real</em> SAT Weak Spots','Book a time, start with an SAT tutor, and get a weekly plan to test day.']},
 'every-skill':ESK,
@@ -422,11 +447,11 @@ const drawSeats=()=>{const n=slots().filter(d=>d<weekEnd()).length;$('#left').cl
 const WORRY={parent:['What parents <em>worry about</em>',[['“Is this another sales call?”','No. Both live sessions are about your teen\'s results. After the report, you choose: on your own, with any tutor, or with AceBlix Math lessons. No pressure, no package to buy.'],['“Will my teen finish it?”','Your SAT tutor sets the schedule in the first session. There are five sessions of about 50 questions, and your teen can pause any time.'],['“Will I understand the report?”','Yes. It takes about five minutes to read, and you can ask questions in the results review.']]],
 student:['What students <em>worry about</em>',[['“263 questions is a lot.”','You answer them in five sessions, on your own schedule. Pause any time; your answers are saved.'],['“What if I do badly?”','Nobody grades you. Your mistakes show what to fix, and “I don\'t know” is a fine answer.'],['“Will my parents see everything?”','They see the findings and the plan, not every answer.']]]};
 /* the role is set by the ad link (?for=parent or ?for=student); one line under the subheadline shows it and switches it */
-const setWho=w=>{S.role=w;const h=$('#land h1'),x=WHO[page][w];if(h){h.innerHTML=x[0];const s=h.closest('section');s.querySelector('.lead').innerHTML=x[1];s.querySelector('.lead').after(whoEl)}
+const setWho=w=>{S.role=w;const h=$('#land h1'),x=(WHO[page]||WHO[PH[page]?.h])[w];if(h){h.innerHTML=x[0];const s=h.closest('section');s.querySelector('.lead').innerHTML=x[1];s.querySelector('.lead').after(whoEl)}
 whoEl.dataset.role=w;whoEl.setAttribute('role','group');whoEl.setAttribute('aria-label','Version of this page');whoEl.innerHTML=[['parent','For parents'],['student','For students']].map(([k,l])=>`<button class="rl" data-who="${k}" aria-pressed="${k===w}">${l}</button>`).join(' · ');
-const o=ROLE[w],q=page==='main-2'||page==='every-skill'||page==='test-time'?WORRY[w]:o;secs.role.querySelector('#rh').innerHTML=q[0];secs.role.querySelector('#rb').innerHTML=q[1].map(c=>`<div class="panel"><h3>${c[0]}</h3><p>${c[1]}</p></div>`).join('');$('#fh').innerHTML=o[2];
+const o=ROLE[w],q=page==='main-2'||page==='every-skill'||page==='test-time'?WORRY[w]:o;secs.role.querySelector('#rh').innerHTML=q[0];secs.role.querySelector('#rb').innerHTML=q[1].map(c=>`<div class="panel"><h3>${c[0]}</h3><p>${c[1]}</p></div>`).join('');secs.faq.querySelector('#fh').innerHTML=o[2];
 const P1=w==='parent';stEl.innerHTML=[['','Online','Pick a time',P1?'Answer a few short questions, choose the first session, and pay $100 once.':'Answer a few short questions and choose your first session. If you are under 18, a parent pays.'],['t','Live session',P1?'Meet the SAT tutor':'Meet your SAT tutor',P1?'Your teen sets a goal and answers the first 13 questions with the tutor. You can join.':'Set your goal and SAT date, then answer the first 13 questions together.'],['','At home','Answer 250 questions',P1?'Five sessions of about 50 questions. Your teen takes them on their own schedule and can pause any time.':'Five sessions of about 50 questions, on your own schedule. Pause any time.'],['t','Live session','See the real gaps',P1?'The tutor checks the answers and explains the results to you both.':'Your tutor checks your answers and shows what to fix first.'],['','Until the SAT','Follow the plan',P1?'Week by week: on your own, with any tutor, or with AceBlix Math lessons. Pay only for the topics that need help.':'Week by week: on your own, with any tutor, or with AceBlix Math lessons. Skip what you already know.']].map(x=>`<li class="${x[0]}"><p class="when">${x[1]}</p><h3>${x[2]}</h3><p>${x[3]}</p></li>`).join('');
-drawH()};
+drawH();drawP(w)};
 const calc=()=>{const h=+$('#hrs').value,r=+$('#rate').value,t=h*r,m=Math.max(t,100),f='$'+t.toLocaleString('en-US');$('#hrsO').value=h;$('#rateO').value='$'+r;$('#tot').textContent=$('#tot2').textContent=f;$('#b1').style.width=t/m*100+'%';$('#b2').style.width=100/m*100+'%'};
 
 /* colleges: IPEDS, fall 2023 entrants; sum of section 25th and 75th percentiles */
@@ -511,7 +536,11 @@ const VAR={
 main:{n:'Main',o:'SAT Diagnostic · $100',s:['steps','map','role','how','report','cost','compare','faq','close']},
 'test-time':{n:'Book a test time',own:1,o:'SAT Diagnostic · $100',s:[]},
 'every-skill':{n:'A. Every skill',own:1,o:'SAT Diagnostic · $100',s:['a','tb','steps','role','only','report','now','faq']},
-'main-2':{n:'Main v2',own:1,o:'SAT Diagnostic · $100',s:['h','steps','role','says','report','only','now','faq']}};
+'main-2':{n:'Main v2',own:1,o:'SAT Diagnostic · $100',s:['h','steps','role','says','report','only','now','faq']},
+'main-p':{n:'Main',ph:1,own:1,o:'SAT Diagnostic',s:['p','pst','pend']},
+'test-time-p':{n:'Book a test time',ph:1,own:1,o:'SAT Diagnostic',s:['p','pst','pend']},
+'every-skill-p':{n:'A. Every skill',ph:1,own:1,o:'SAT Diagnostic',s:['p','pst','pend']},
+'main-2-p':{n:'Main v2',ph:1,own:1,o:'SAT Diagnostic',s:['p','pst','pend']}};
 VAR['test-time'].s=['t',...VAR['every-skill'].s.slice(1)];   // same blocks as page A, with its own first screen
 const H={hrs:10,rate:70,i:0,a:[],full:false,date:null,yn:{}};
 const HQ=[
@@ -534,7 +563,7 @@ box.addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(!b||b.d
 box.addEventListener('input',e=>{const k=e.target.dataset.r;if(!k)return;H[k]=+e.target.value;const c=document.createElement('div');c.innerHTML=HERO[page]();box.querySelectorAll('output').forEach((o,i)=>o.textContent=c.querySelectorAll('output')[i].textContent);['.big','.vs','.note'].forEach(q=>box.querySelector(q).innerHTML=c.querySelector(q).innerHTML)});
 /* after the test: result.html in a frame. Name, then the view inside result.html */
 const AFTER={'after-first':['First results','first-results'],'after-report':['Full report','final'],'after-lessons':['Math lessons offer','fix'],'quiz-map':['Questions and scenarios','','quiz-map.html']};
-$('#pages').innerHTML=Object.entries(VAR).map(([k,v])=>`<a href="#${k}">${v.n}</a>`).join('')+'<b>Quiz:</b><a href="#quiz-map">Questions and scenarios</a><b>After the test:</b>'+Object.entries(AFTER).filter(([k])=>k!=='quiz-map').map(([k,v])=>`<a href="#${k}">${v[0]}</a>`).join('');
+$('#pages').innerHTML=Object.entries(VAR).filter(([,v])=>!v.ph).map(([k,v])=>`<a href="#${k}">${v.n}</a>`).join('')+'<i class="brk"></i><b>Short, with photos:</b>'+Object.entries(VAR).filter(([,v])=>v.ph).map(([k,v])=>`<a href="#${k}">${v.n}</a>`).join('')+'<i class="brk"></i>'+'<b>Quiz:</b><a href="#quiz-map">Questions and scenarios</a><b>After the test:</b>'+Object.entries(AFTER).filter(([k])=>k!=='quiz-map').map(([k,v])=>`<a href="#${k}">${v[0]}</a>`).join('');
 /* three selling pages: board of 30 skills, start time picker, sample report */
 const X={full:true,k:10,t:0,s:0};
 const n98=MAP.flatMap(([,s],d)=>s.map((x,i)=>Math.floor(SAT98[d]/s.length)+(i<SAT98[d]%s.length?1:0)));
@@ -648,7 +677,7 @@ const show=()=>{if(showAfter(location.hash.slice(1)))return;$('#land').replaceCh
 
 $('#off').textContent=v.o;const l=slots(),n=l.filter(d=>d<weekEnd()).length;$('#left').textContent=n?`${n} ${n===1?'spot':'spots'} left this week`:l[0]?'Next start: '+fmt(l[0],{month:'short',day:'numeric'}):'Waitlist open';
 $('#right').replaceChildren(m?fixEl:box);if(m)$('#mapSlot').replaceChildren(mapEl);if(!m&&!v.own){$('#mapSlot').replaceChildren(mapEl);drawHero()}
-$('#land').replaceChildren(...(v.own?[]:[secs.hero]),...v.s.map(x=>secs[x]));v.s.forEach((x,i)=>secs[x].className=x==='b'?'ink':i%2===(v.own?1:0)?'sunk':'grid');if(v.own)drawNow();$('#fx').hidden=!v.f;$('#f1').open=!v.f;if(v.f){$('#fx summary').textContent=v.f[0];$('#fx p').textContent=v.f[1]}$('#rf').textContent='Yes, in full, any time before the first session starts.'+(page==='money-back'?' After that, the three-topic guarantee applies.':'');
+$('#land').replaceChildren(...(v.own?[]:[secs.hero]),...v.s.map(x=>secs[x]));v.s.forEach((x,i)=>secs[x].className=x==='b'?'ink':i%2===(v.own?1:0)?'sunk':'grid');if(v.own)drawNow();{const F=q=>secs.faq.querySelector(q);F('#fx').hidden=!v.f;F('#f1').open=!v.f;if(v.f){F('#fx summary').textContent=v.f[0];F('#fx p').textContent=v.f[1]}F('#rf').textContent='Yes, in full, any time before the first session starts.'+(page==='money-back'?' After that, the three-topic guarantee applies.':'')};
 mark(page);
 const f=P.get('for');setWho(picked||(f==='student'||f==='parent'?f:v.role||'parent'));
 drawSeats();home();if(tt)AN.run();track('lp_view',{page,role:S.role})};
