@@ -221,7 +221,7 @@ body.aft{display:flex;flex-direction:column;height:100dvh}#after{flex:1;width:10
 .an{background:#fff;border:2px solid var(--ink)}.an-t{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) 52px;border-bottom:2px solid var(--ink)}.an-t button{position:relative;border:0;border-right:1px solid var(--line);background:#fff;min-height:52px;padding:6px 2px;font-weight:650;cursor:pointer}.an-t button:last-child{border:0;display:grid;place-items:center}.an-t [aria-current=true]{background:var(--ink);color:#fff}.an-t i{position:absolute;left:0;bottom:0;width:100%;height:5px;background:var(--brand);transform:scaleX(0);transform-origin:0 0}.an-t svg{width:18px;height:18px}
 .an-b{display:block;position:relative;width:100%;aspect-ratio:560/540;overflow:hidden;border:0;padding:0;background:#fff;color:var(--ink);cursor:pointer;text-align:left}.an-s{position:absolute;left:0;top:0;width:560px;height:540px;transform-origin:0 0}.an-s *{position:absolute;display:block;margin:0}.an-c{inset:0}
 .an-n{font:400 150px/1 "Russo One",Geist,sans-serif;white-space:nowrap}.an-l{font-size:24px;font-weight:600;line-height:1.2;white-space:nowrap;color:var(--muted)}.an-q{width:512px;height:270px;border:3px solid var(--ink);background:#fff}.an-o{left:20px;width:466px;height:50px;border:2px solid var(--line);font-size:24px;line-height:46px;padding-left:18px;font-weight:600}.an-r{left:24px;width:512px;height:76px;border-bottom:2px solid var(--line)}
-.tt.up header .btn{visibility:hidden}
+.tt.up header .btn,.one.up header .btn{visibility:hidden}.one #left{display:none}.spots{display:none}.one .spots{display:block;margin-top:14px;font-size:15px;color:var(--muted)}.one .spots.hot{color:var(--bad);font-weight:600}
 </style>
 </head>
 <body>
@@ -237,7 +237,7 @@ body.aft{display:flex;flex-direction:column;height:100dvh}#after{flex:1;width:10
   <div>
     <h1 id="h1"></h1>
     <p class="lead" id="sub"></p>
-    <button class="btn" data-start>Book Your SAT Diagnostic <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 21 20 4M7 4h13v13"/></svg></button>
+    <button class="btn" data-start>Book Your SAT Diagnostic <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 21 20 4M7 4h13v13"/></svg></button><p class="spots" data-spots></p>
     
     <p class="small swap" id="who"></p>
   </div>
@@ -307,12 +307,12 @@ body.aft{display:flex;flex-direction:column;height:100dvh}#after{flex:1;width:10
 </div></section>
 
 <section id="s-h"><div class="w hero slim">
-  <div><h1></h1><p class="lead"></p><button class="btn" data-start>Book Your SAT Diagnostic <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 21 20 4M7 4h13v13"/></svg></button></div>
+  <div><h1></h1><p class="lead"></p><button class="btn" data-start>Book Your SAT Diagnostic <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 21 20 4M7 4h13v13"/></svg></button><p class="spots" data-spots></p></div>
   <div class="panel" id="hbox"></div>
 </div></section>
 
 <section id="s-t"><div class="w hero">
-  <div><h1></h1><p class="lead"></p><button class="btn" data-start>Book Your SAT Diagnostic <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 21 20 4M7 4h13v13"/></svg></button></div>
+  <div><h1></h1><p class="lead"></p><button class="btn" data-start>Book Your SAT Diagnostic <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 21 20 4M7 4h13v13"/></svg></button><p class="spots" data-spots></p></div>
   <div class="an"><div class="an-t" id="anT" role="group" aria-label="What the diagnostic does"></div><button class="an-b" id="anB" data-start aria-label="Book Your SAT Diagnostic. The animation shows an example student: 13 topics to fix, then 263 questions, a weekly plan, and the same 13 topics studied"><span class="an-s" id="anS" aria-hidden="true"></span></button></div>
 </div></section>
 
@@ -330,7 +330,7 @@ body.aft{display:flex;flex-direction:column;height:100dvh}#after{flex:1;width:10
 <section id="s-pend"><div class="w mid"><h2 id="pendH"></h2><p class="lead">Each tutor takes up to 8 new students a week.</p><button class="btn" data-start style="margin-top:26px">Book Your SAT Diagnostic <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 21 20 4M7 4h13v13"/></svg></button></div></section>
 
 <section id="s-a"><div class="w hero">
-  <div><h1></h1><p class="lead"></p><button class="btn" data-start>Book Your SAT Diagnostic <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 21 20 4M7 4h13v13"/></svg></button></div>
+  <div><h1></h1><p class="lead"></p><button class="btn" data-start>Book Your SAT Diagnostic <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 21 20 4M7 4h13v13"/></svg></button><p class="spots" data-spots></p></div>
   <div class="panel mini" id="mini" role="img" aria-label="Example Full Report: 30 SAT skills, 263 questions, 13 topics to fix shown in red"></div>
 </div></section>
 
@@ -413,7 +413,7 @@ document.querySelectorAll('[data-pts]').forEach(e=>e.textContent=PTS);document.q
 $('#maps').innerHTML=MAP.map(([n,s],d)=>`<div><h4>${n}<b class="plus">+${areaPts[d]}</b></h4><div class="cells" aria-hidden="true">${s.map(x=>Array.from({length:x[1]},(_,i)=>`<i${i>=x[1]-x[2]?` class="${gap(x)?'r':'g'}"`:''}></i>`).join('')).join('')}</div><span class="missed">${(g=>g[0][0]+(g.length>1?`, ${g.length-1} more`:''))(s.filter(gap).sort((a,b)=>b[2]/b[1]-a[2]/a[1]))}</span></div>`).join('');
 $('#nOk').textContent=total-miss+' correct';$('#nRed').textContent=red+' in '+all.filter(gap).length+' topics to fix';$('#nGap').textContent=miss-red+' one-off mistakes';
 $('#gaps').innerHTML=[...all].sort((a,b)=>b[2]/b[1]-a[2]/a[1]).slice(0,3).map(s=>`<li><b>${s[0]}</b><span class="n">${s[2]} of ${s[1]}</span><span class="bar"><i style="width:${s[2]/s[1]*100}%"></i></span></li>`).join('')+`<li style="display:block"><b>Then ${all.filter(gap).length-3} more topics</b><br><span class="small" hidden>${[...all].filter(gap).sort((a,b)=>b[2]/b[1]-a[2]/a[1]).slice(3).map(s=>`${s[0]} (${s[2]} of ${s[1]})`).join('; ')}</span></li>`+'<li><span class="small">Missed or marked “I don\'t know.” Your tutor confirms each one in the results review.</span></li>';
-$('#gaps0').innerHTML=$('#gaps').innerHTML.split('<li style')[0];document.querySelectorAll('[data-more]').forEach(e=>e.textContent=all.filter(gap).length-3);
+{const t=document.createElement('ul');t.innerHTML=$('#gaps').innerHTML;$('#gaps0').replaceChildren(t.firstElementChild)}document.querySelectorAll('[data-more]').forEach(e=>e.textContent=all.filter(gap).length-1);
 $('#wk').innerHTML=[['Week 1','Percentages'],['Week 2','Linear inequalities'],['Week 3','Transitions'],['Weeks 4–7',`${nGap-3} more topics, then a practice test`]].map(x=>`<li><b>${x[0]}</b><span>${x[1]}</span></li>`).join('');
 $('#solid').textContent=all.filter(s=>!s[2]).map(s=>s[0].toLowerCase()).join('; ');
 
@@ -668,14 +668,14 @@ const loop=n=>{raf=0;if(page!=='test-time'||$('#land').hidden||pause)return;t=(t
 const run=()=>{if(!raf&&!pause){last=performance.now();raf=requestAnimationFrame(loop)}};
 $('#anT').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='anP'){pause=!pause;pb();return run()}const i=+b.dataset.g;track('hero_interact',{page,action:'demo_'+T[i][1].toLowerCase()});t=pause?(T[i+1]?T[i+1][0]:END)-.5:T[i][0];draw(t);run()};
 const stage=$('#anB'),fit=()=>{if(stage.clientWidth)S0.style.transform=`scale(${stage.clientWidth/560})`},ro=new ResizeObserver(fit);ro.observe(stage);pb();draw(calm?5.4:0);
-const seen=new IntersectionObserver(x=>document.body.classList.toggle('up',x[0].isIntersecting));seen.observe($('#s-t .btn'));
+const onScr=new Set(),seen=new IntersectionObserver(x=>{x.forEach(e=>e.isIntersecting?onScr.add(e.target):onScr.delete(e.target));document.body.classList.toggle('up',[...onScr].some(b=>b.isConnected))});['#s-hero','#s-h','#s-t','#s-a'].forEach(q=>seen.observe($(q+' .btn')));
 return{run,draw,stop:()=>{pause=true;pb()}}})(),boardEl=$('#board');
 const mark=k=>document.querySelectorAll('#pages a').forEach(a=>{if(a.hash!=='#'+k)return a.removeAttribute('aria-current');a.setAttribute('aria-current','page');const p=$('#pages');p.scrollLeft+=a.getBoundingClientRect().left-p.getBoundingClientRect().left-20});
 const showAfter=k=>{const on=!!AFTER[k];$('#after').hidden=!on;document.body.classList.toggle('aft',on);$('header').hidden=$('footer').hidden=on;if(on){$('#land').hidden=$('#flow').hidden=true;$('#after').title=AFTER[k][0];$('#after').src=AFTER[k][2]||'result.html#'+AFTER[k][1];mark(k);scrollTo(0,0)}return on};
 addEventListener('message',e=>{if(e.source!==$('#after').contentWindow||$('#after').hidden)return;const k=Object.keys(AFTER).find(k=>AFTER[k][1]===e.data?.aceView);if(k){history.replaceState(null,'','#'+k);mark(k)}});
-const show=()=>{if(showAfter(location.hash.slice(1)))return;$('#land').replaceChildren(...Object.values(secs));const k=location.hash.slice(1);page=VAR[k]?k:'main-2';const v=VAR[page],m=page==='main',tt=page==='test-time';document.body.classList.toggle('tt',tt);secs.tb.firstElementChild.append(boardEl);
+const show=()=>{if(showAfter(location.hash.slice(1)))return;$('#land').replaceChildren(...Object.values(secs));const k=location.hash.slice(1);page=VAR[k]?k:'main-2';const v=VAR[page],m=page==='main',tt=page==='test-time';document.body.classList.toggle('tt',tt);document.body.classList.toggle('one',['main','test-time','every-skill','main-2'].includes(page));secs.tb.firstElementChild.append(boardEl);
 
-$('#off').textContent=v.o;const l=slots(),n=l.filter(d=>d<weekEnd()).length;$('#left').textContent=n?`${n} ${n===1?'spot':'spots'} left this week`:l[0]?'Next start: '+fmt(l[0],{month:'short',day:'numeric'}):'Waitlist open';
+$('#off').textContent=v.o;const l=slots(),n=l.filter(d=>d<weekEnd()).length;$('#left').textContent=n?`${n} ${n===1?'spot':'spots'} left this week`:l[0]?'Next start: '+fmt(l[0],{month:'short',day:'numeric'}):'Waitlist open';document.querySelectorAll('[data-spots]').forEach(e=>{e.textContent=$('#left').textContent;e.classList.toggle('hot',!!n)});
 $('#right').replaceChildren(m?fixEl:box);if(m)$('#mapSlot').replaceChildren(mapEl);if(!m&&!v.own){$('#mapSlot').replaceChildren(mapEl);drawHero()}
 $('#land').replaceChildren(...(v.own?[]:[secs.hero]),...v.s.map(x=>secs[x]));v.s.forEach((x,i)=>secs[x].className=x==='b'?'ink':i%2===(v.own?1:0)?'sunk':'grid');if(v.own)drawNow();{const F=q=>secs.faq.querySelector(q);F('#fx').hidden=!v.f;F('#f1').open=!v.f;if(v.f){F('#fx summary').textContent=v.f[0];F('#fx p').textContent=v.f[1]}F('#rf').textContent='Yes, in full, any time before the first session starts.'+(page==='money-back'?' After that, the three-topic guarantee applies.':'')};
 mark(page);
